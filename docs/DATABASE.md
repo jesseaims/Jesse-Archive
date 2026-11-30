@@ -83,6 +83,7 @@ Il metodo `state` clona il payload e aggiunge `path`, `synced_at`, `prefs` per l
 ## CRUD e storico
 
 - `item` clona un elemento esistente oppure ne crea uno; aggiorna campi noti, titolo, timestamp e gruppo. I campi sconosciuti dell'elemento esistente possono sopravvivere alla modifica.
+- `items` (dalla 2.1.0, finestra «Modifica tutti») applica la stessa logica (`put_item`) a più elementi: prima su una copia dei dati, così un elemento non valido non ne applica nessuno, poi con una sola scrittura. Come per `item`, se la scrittura fallisce le modifiche restano in memoria e vengono riscritte alla sincronizzazione successiva.
 - `link` mantiene una password attiva per elemento e conserva la precedente con `active=false` e `retired`. Se il valore non cambia, evita una nuova revisione. Può riutilizzare una password non collegata con lo stesso valore.
 - `pw_save` salva valori indipendenti se non già presenti per valore. `pw_link` sostituisce il campo segreto dell'elemento e aggiorna lo storico; non modifica la password del servizio esterno. Il backend supporta i tipi con `secret`, mentre `PasswordPage` propone solo `login`.
 - `trash` imposta o rimuove il timestamp di cestinamento. `delete_ids` toglie elementi e scrive tombstone; dalla Beta 1.9.0 elimina anche le loro password nello storico, con tombstone, così le altre copie le tolgono alla fusione successiva (prima venivano scollegate e conservate come orfane con `orphan_of`). `normalize` scollega ancora come orfane le password che puntano a un elemento assente per altre vie.

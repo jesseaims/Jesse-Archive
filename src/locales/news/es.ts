@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Spanish titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'group-editor': [
+    'Edita juntas todas las cuentas de un grupo',
+    'En la página Cuentas cada tarjeta tiene «Editar todas» (o el lápiz, o un clic en el nombre del grupo): se abre una ventana con todas las cuentas de ese sitio o aplicación, donde cambias el nombre, el usuario, la contraseña y el sitio de cada una y lo guardas todo con un clic. Con «Sitio web de todas las cuentas» y «Aplicar a todas» cambias el sitio de todas las cuentas a la vez, y desde ahí también puedes añadir una cuenta nueva al grupo. Las contraseñas siguen ocultas hasta que las muestras y solo cambian si escribes una nueva.',
+  ],
   'quick-search-open': [
     'Búsqueda rápida sin mensajes erróneos',
     'Al abrir la búsqueda rápida justo después de desbloquear la bóveda, el mensaje «Bóveda bloqueada» podía aparecer un instante antes de los resultados. Ahora la ventana muestra directamente el estado correcto.',

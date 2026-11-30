@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // German titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'group-editor': [
+    'Alle Konten einer Gruppe gemeinsam bearbeiten',
+    'Auf der Seite Konten hat jede Karte „Alle bearbeiten“ (oder den Stift, oder ein Klick auf den Gruppennamen): Es öffnet sich ein Fenster mit allen Konten dieser Website oder App, in dem du Name, Benutzername, Passwort und Website jedes Kontos änderst und alles mit einem Klick speicherst. Mit „Website aller Konten“ und „Auf alle anwenden“ änderst du die Website aller Konten auf einmal, und dort kannst du der Gruppe auch ein neues Konto hinzufügen. Passwörter bleiben verborgen, bis du sie anzeigst, und ändern sich nur, wenn du ein neues eingibst.',
+  ],
   'quick-search-open': [
     'Schnellsuche ohne falsche Meldungen',
     'Wenn die Schnellsuche direkt nach dem Entsperren des Tresors geöffnet wurde, konnte vor den Ergebnissen kurz die Meldung „Tresor gesperrt“ erscheinen. Jetzt zeigt das Fenster sofort den richtigen Zustand.',

@@ -1,4 +1,4 @@
-﻿#define AppVersion "2.0.1"
+﻿#define AppVersion "2.1.0"
 #define AppName "Jesse's Archive"
 #define AppExe "jesse_archive.exe"
 ; Fixed id of this installation: updates and uninstall rely on it, never change it.

@@ -18,6 +18,15 @@ export type NewsTranslations = Record<string, [title: string, description: strin
 
 export const NEWS_ENTRIES: NewsEntry[] = [
   {
+    id: 'group-editor',
+    addedAt: '2026-11-30T12:00:00+01:00',
+    version: '2.1.0',
+    title: 'Modifica tutti gli account di un gruppo insieme',
+    description:
+      'Nella pagina Account ogni riquadro ha «Modifica tutti» (oppure la matita o un clic sul nome del gruppo): si apre una finestra con tutti gli account di quel sito o di quell’app, dove cambi nome, utente, password e sito di ciascuno e salvi tutto con un clic. Con «Sito web di tutti gli account» e «Applica a tutti» cambi il sito di tutti gli account in una volta, e da lì puoi anche aggiungere un nuovo account al gruppo. Le password restano nascoste finché non le mostri e cambiano solo se ne scrivi una nuova.',
+    icon: 'sparkles',
+  },
+  {
     id: 'quick-search-open',
     addedAt: '2026-11-28T16:00:00+01:00',
     version: '2.0.1',
