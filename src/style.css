@@ -4116,24 +4116,34 @@ input[type='password']::-webkit-credentials-auto-fill-button {
   background: transparent;
   color: var(--ui-text);
   text-align: left;
-  align-items: flex-start;
   cursor: pointer;
 }
 .account-group-head .group-title:hover strong {
   text-decoration: underline;
 }
 /* Group card: edit, favorite and delete as one compact toolbar on the right. */
+/* The name takes the free space and is cut with "…": it never runs under the tools. */
 .account-group-head .group-title {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1px;
 }
+.account-group-head .group-title strong,
 .account-group-head .group-title small {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 .group-tools {
   display: flex;
   align-items: center;
   gap: 1px;
-  margin-left: auto;
+  margin-left: 4px;
   flex: none;
 }
 .group-tools .icon-button {
