@@ -1089,6 +1089,28 @@ const dictionary: Dictionary = {
   'La sincronizzazione tra più PC tramite una cartella cloud (OneDrive, Google Drive, Dropbox…) è ancora sperimentale: tieni sempre una copia di sicurezza e, se noti un problema, segnalalo su github.com/jesseaims/Jesse-Archive/issues.':
     '通过云文件夹（OneDrive、Google Drive、Dropbox 等）在多台电脑之间同步仍处于实验阶段：请始终保留备份副本，如发现问题，请在 github.com/jesseaims/Jesse-Archive/issues 报告。',
   'Notizia importante': '重要消息',
+  'Aggiungi un account a questo gruppo': '向此组添加账户',
+  'Applica a tutti': '应用到全部',
+  'Apri tutti i dettagli (note, TOTP, cartella)': '打开全部详情（备注、TOTP、文件夹）',
+  'Chiudere senza salvare le modifiche?': '不保存更改就关闭？',
+  'Chiudi senza salvare': '不保存并关闭',
+  'Dai un nome a ogni account': '请为每个账户命名',
+  'Genera una nuova password': '生成新密码',
+  'Gli account con un sito diverso passeranno al gruppo di quel sito quando salvi.':
+    '网站不同的账户在保存后会移到该网站的组。',
+  'Gli account hanno siti diversi': '这些账户的网站不同',
+  'Gruppo salvato': '组已保存',
+  'Invariata: scrivi per cambiarla': '未更改：输入即可修改',
+  'Modifica tutti ({n})': '全部编辑（{n}）',
+  'Modifica tutti gli account di {name}': '编辑 {name} 的所有账户',
+  Modificato: '已修改',
+  'Nessuna modifica': '没有更改',
+  'Nome account': '账户名称',
+  Nuovo: '新建',
+  'Salva modifiche ({n})': '保存更改（{n}）',
+  'Sito web': '网站',
+  'Sito web di tutti gli account': '所有账户的网站',
+  'Nessuna modifica da salvare': '没有要保存的更改',
 };
 
 export default dictionary;

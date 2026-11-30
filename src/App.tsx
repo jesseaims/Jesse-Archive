@@ -65,10 +65,11 @@ import {
   type State,
   type Status,
 } from './types';
-import { CheckSquare, ChevronDown, Newspaper } from 'lucide-react';
+import { CheckSquare, ChevronDown, Newspaper, Pencil } from 'lucide-react';
 import NewsPanel from './NewsPanel';
 import BrowserSettings from './BrowserSettings';
 import BackupHistory from './BackupHistory';
+import GroupEditor from './GroupEditor';
 import { groupFor, savedGroupKey } from './groups';
 import GroupLogo from './GroupLogo';
 import type { QuickOpen } from './quick-search/actions';
@@ -239,6 +240,7 @@ function AccountGroups({
   onFavorite,
   onDeleteAccount,
   onDeleteGroup,
+  onEditGroup,
   selected,
   onSelect,
 }: {
@@ -251,6 +253,7 @@ function AccountGroups({
   onFavorite: (ids: string[], on: boolean) => Promise<unknown>;
   onDeleteAccount: (it: Item) => Promise<void>;
   onDeleteGroup: (key: string, label: string) => Promise<void>;
+  onEditGroup: (key: string, label: string) => void;
   // Multiple selection shared with the page's bulk bar (move, trash, restore).
   selected: string[];
   onSelect: (ids: string[], on: boolean) => void;
@@ -302,10 +305,24 @@ function AccountGroups({
                 onChange={(e) => onSelect(ids, e.target.checked)}
               />
               <GroupLogo icon={g?.icon} groupKey={key} name={label} />
-              <div className="group-title">
+              <button
+                type="button"
+                className="group-title"
+                title={t('Modifica tutti gli account di {name}', { name: label })}
+                onClick={() => onEditGroup(key, label)}
+              >
                 <strong>{label}</strong>
                 <small>{t('{n} account', { n: rows.length })}</small>
-              </div>
+              </button>
+              <button
+                type="button"
+                className="icon-button group-edit-all"
+                title={t('Modifica tutti gli account di {name}', { name: label })}
+                aria-label={t('Modifica tutti gli account di {name}', { name: label })}
+                onClick={() => onEditGroup(key, label)}
+              >
+                <Pencil size={15} />
+              </button>
               <button
                 type="button"
                 className={`icon-button favorite group-fav ${rows.every((r) => r.fav) ? 'on' : ''}`}
@@ -427,6 +444,15 @@ function AccountGroups({
                   </>
                 )}
               </div>
+              {rows.length > 1 && (
+                <button
+                  type="button"
+                  className="secondary group-edit-all-wide"
+                  onClick={() => onEditGroup(key, label)}
+                >
+                  <Pencil size={14} /> {t('Modifica tutti ({n})', { n: rows.length })}
+                </button>
+              )}
               <div className="group-actions">
                 <button
                   type="button"
@@ -661,6 +687,8 @@ export default function App() {
     [draft, setDraft] = useState<Item>(itemBase()),
     [folderDraft, setFolderDraft] = useState({ id: '', name: '' }),
     [groupDraft, setGroupDraft] = useState({ key: '', name: '', icon: '' }),
+    // Accounts → «Modifica tutti»: the group edited in GroupEditor.
+    [groupEdit, setGroupEdit] = useState<{ key: string; label: string } | null>(null),
     [multi, setMulti] = useState<string[]>([]),
     [sharePass, setSharePass] = useState(''),
     [shareImport, setShareImport] = useState(''),
@@ -694,6 +722,7 @@ export default function App() {
     setDraft(itemBase());
     setFolderDraft({ id: '', name: '' });
     setGroupDraft({ key: '', name: '', icon: '' });
+    setGroupEdit(null);
     setMulti([]);
     setSharePass('');
     setShareImport('');
@@ -1923,6 +1952,7 @@ export default function App() {
                     onFavorite={(ids, on) => mutate('bulk', { ids, op: 'fav', fav: on })}
                     onDeleteAccount={deleteItem}
                     onDeleteGroup={deleteGroup}
+                    onEditGroup={(key, label) => setGroupEdit({ key, label })}
                     selected={multi}
                     onSelect={(ids, on) =>
                       setMulti((x) =>
@@ -2164,6 +2194,45 @@ export default function App() {
             <X size={17} />
           </button>
         </div>
+      )}
+      {groupEdit && vault && (
+        <GroupEditor
+          groupKey={groupEdit.key}
+          label={groupEdit.label}
+          // The whole group, not only the accounts matching the current search.
+          members={vault.items.filter(
+            (i) => i.type === 'login' && !i.trashed && groupFor(i) === groupEdit.key,
+          )}
+          vault={vault}
+          save={async (items, webKeys) => {
+            const r = await mutate('items', { items }, t('Gruppo salvato'));
+            if (!r) return false;
+            if (vault.settings.logos !== 0)
+              for (const key of webKeys)
+                void api<{ state?: State }>('group_logo', { key })
+                  .then((v) => {
+                    if (v.state) setVault(v.state);
+                  })
+                  .catch(() => {});
+            return true;
+          }}
+          reveal={reveal}
+          copy={copy}
+          copySecret={copySecret}
+          generate={async () =>
+            (
+              await run<{ results: { value: string }[] }>('generate', {
+                mode: 'password',
+                count: 1,
+              })
+            )?.results[0]?.value
+          }
+          confirm={(message) =>
+            askConfirm(message, { confirmLabel: t('Chiudi senza salvare'), danger: true })
+          }
+          openItem={openItem}
+          onClose={() => setGroupEdit(null)}
+        />
       )}
       {dialog && (
         <div

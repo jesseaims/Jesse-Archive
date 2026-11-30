@@ -46,6 +46,7 @@ L'interfaccia Tauri usa IPC nativo, non il server HTTP del vecchio client Python
 | [App.tsx](../src/App.tsx) | Schermata auth, shell, pagine, editor e dialoghi condivisi |
 | [QuickFill.tsx](../src/QuickFill.tsx) | Sblocco e selezione account senza ricevere l'intero vault nel pannello; viste passkey e «Salvare questo account?» (priorità: passkey, salvataggio, inserimento) |
 | [BrowserInstaller.tsx](../src/BrowserInstaller.tsx), [BrowserSettings.tsx](../src/BrowserSettings.tsx) | Configurazione guidata e preferenze browser |
+| [GroupEditor.tsx](../src/GroupEditor.tsx) | Account → «Modifica tutti»: tutti gli account di un gruppo in una finestra, salvati con `items` tramite `mutate` (dalla 2.1.0) |
 | [BackupHistory.tsx](../src/BackupHistory.tsx) | Impostazioni → Dati e backup: copie giornaliere del vault (dalla Beta 1.9.8), salvataggio altrove e recupero di elementi con `backups_list`, `backup_read`, `backup_open`, `backup_restore` (tramite `mutate`) |
 | [NewsPanel.tsx](../src/NewsPanel.tsx), [news-changelog.ts](../src/news-changelog.ts), [commits.generated.json](../src/commits.generated.json) | Novità curate, cronologia Git e timestamp per voce |
 | [api.ts](../src/api.ts), [types.ts](../src/types.ts) | Wrapper `invoke` e tipi frontend; non validano da soli dati esterni |
@@ -89,7 +90,7 @@ Il componente esegue `ping` ogni 15 secondi mentre dispone di un vault e ascolta
 |---|---|
 | Stato/sessione | `status`, `ping`, `create`, `unlock`, `lock`, `touch`, `show`, `state` (senza segreti), `browser_state` (vault completo, solo per il backend: `api` lo rifiuta) |
 | Segreti su richiesta | `secret`, `item_full`, `search_notes` (dalla Beta 1.8.0) |
-| Elementi e organizzazione | `item`, `trash`, `delete`, `bulk`, `folder`, `group_edit` |
+| Elementi e organizzazione | `item`, `items` (più account insieme, dal 2.1.0), `trash`, `delete`, `bulk`, `folder`, `group_edit` |
 | Storico e generatori | `pw_save`, `pw_link`, `pw_del`, `pw_bulk`, `generate` |
 | Sicurezza e preferenze | `health`, `breach`, `totp`, `settings`, `master`, `recovery_new`, `prefs_set` |
 | Trasferimento dati | `pack`, `unpack`, `export`, `import`, `loc_use`, `loc_move` |

@@ -65,6 +65,9 @@ jobs:
       - name: Quick Search (engine and window in jsdom)
         run: npm run test:quick-search
 
+      - name: Group editor (window in jsdom)
+        run: npm run test:group-editor
+
       - name: Window permissions match the commands each window uses
         run: npm run test:capabilities
 

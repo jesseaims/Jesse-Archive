@@ -1155,6 +1155,28 @@ const dictionary: Dictionary = {
   'La sincronizzazione tra più PC tramite una cartella cloud (OneDrive, Google Drive, Dropbox…) è ancora sperimentale: tieni sempre una copia di sicurezza e, se noti un problema, segnalalo su github.com/jesseaims/Jesse-Archive/issues.':
     'Die Synchronisierung zwischen mehreren PCs über einen Cloud-Ordner (OneDrive, Google Drive, Dropbox…) ist noch experimentell: Bewahre immer eine Sicherungskopie auf und melde Probleme unter github.com/jesseaims/Jesse-Archive/issues.',
   'Notizia importante': 'Wichtige Neuigkeit',
+  'Aggiungi un account a questo gruppo': 'Ein Konto zu dieser Gruppe hinzufügen',
+  'Applica a tutti': 'Auf alle anwenden',
+  'Apri tutti i dettagli (note, TOTP, cartella)': 'Alle Details öffnen (Notizen, TOTP, Ordner)',
+  'Chiudere senza salvare le modifiche?': 'Ohne Speichern der Änderungen schließen?',
+  'Chiudi senza salvare': 'Ohne Speichern schließen',
+  'Dai un nome a ogni account': 'Gib jedem Konto einen Namen',
+  'Genera una nuova password': 'Neues Passwort generieren',
+  'Gli account con un sito diverso passeranno al gruppo di quel sito quando salvi.':
+    'Konten mit einer anderen Website wechseln beim Speichern in die Gruppe dieser Website.',
+  'Gli account hanno siti diversi': 'Die Konten haben verschiedene Websites',
+  'Gruppo salvato': 'Gruppe gespeichert',
+  'Invariata: scrivi per cambiarla': 'Unverändert: zum Ändern tippen',
+  'Modifica tutti ({n})': 'Alle bearbeiten ({n})',
+  'Modifica tutti gli account di {name}': 'Alle Konten von {name} bearbeiten',
+  Modificato: 'Geändert',
+  'Nessuna modifica': 'Keine Änderungen',
+  'Nome account': 'Kontoname',
+  Nuovo: 'Neu',
+  'Salva modifiche ({n})': 'Änderungen speichern ({n})',
+  'Sito web': 'Website',
+  'Sito web di tutti gli account': 'Website aller Konten',
+  'Nessuna modifica da salvare': 'Keine Änderungen zu speichern',
 };
 
 export default dictionary;

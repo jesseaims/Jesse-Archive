@@ -6,6 +6,7 @@
 export const RUNTIME_KEYS = [
   // core.rs: vault, import, generator, files
   'Vault bloccato',
+  'Nessuna modifica da salvare',
   'Sessione scaduta: vault bloccato',
   'Autenticazione AES-GCM fallita',
   "Parametri di cifratura non supportati: aggiorna Jesse's Archive all'ultima versione.",

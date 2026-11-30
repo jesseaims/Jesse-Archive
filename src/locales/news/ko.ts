@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Korean titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'group-editor': [
+    '그룹의 모든 계정을 한 번에 편집',
+    '계정 페이지의 각 카드에 “모두 편집”이 있습니다(연필 아이콘이나 그룹 이름을 눌러도 됩니다). 해당 사이트나 앱의 모든 계정이 있는 창이 열리며, 각 계정의 이름, 사용자 이름, 비밀번호, 사이트를 바꾸고 한 번에 저장할 수 있습니다. “모든 계정의 웹사이트”와 “모두에 적용”으로 모든 계정의 사이트를 한꺼번에 바꿀 수 있고, 그룹에 새 계정을 추가할 수도 있습니다. 비밀번호는 표시하기 전까지 숨겨져 있고 새로 입력할 때만 바뀝니다.',
+  ],
   'quick-search-open': [
     '잘못된 메시지 없는 빠른 검색',
     '보관함 잠금을 해제한 직후 빠른 검색을 열면 결과가 나오기 전에 잠깐 “보관함 잠김” 메시지가 표시될 수 있었습니다. 이제 창이 바로 올바른 상태를 보여 줍니다.',

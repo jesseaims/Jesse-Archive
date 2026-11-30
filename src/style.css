@@ -4108,3 +4108,151 @@ input[type='password']::-webkit-credentials-auto-fill-button {
   color: var(--ui-muted);
   line-height: 1.5;
 }
+
+/* Accounts → «Modifica tutti»: every account of a group in one window (GroupEditor). */
+.account-group-head .group-title {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-text);
+  text-align: left;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.account-group-head .group-title:hover strong {
+  text-decoration: underline;
+}
+.account-group-head .group-edit-all {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+}
+.account-group-head .group-edit-all + .group-fav {
+  margin-left: 0;
+}
+.group-edit-all-wide {
+  width: 100%;
+  min-height: 29px;
+}
+.group-editor {
+  width: min(640px, 100%);
+}
+.group-editor-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.group-editor-title h2 {
+  overflow-wrap: anywhere;
+}
+.group-editor-title small {
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+.group-editor-site {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.group-editor-site .secondary {
+  flex: none;
+  min-height: 40px;
+}
+.group-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.group-editor-row {
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--ui-surface);
+}
+.group-editor-row.dirty {
+  border-color: var(--ui-accent);
+}
+.group-editor-row-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.group-editor-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ui-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.group-editor-name:hover,
+.group-editor-name:focus {
+  border-color: var(--ui-border);
+  background: var(--ui-input);
+}
+.group-editor-badge {
+  flex: none;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ui-accent);
+  border: 1px solid var(--ui-accent);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.group-editor-field {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.group-editor-field > span {
+  font-size: 11px;
+  color: var(--ui-muted);
+}
+.group-editor-field .field-control {
+  background: var(--ui-input);
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  padding-right: 4px;
+  gap: 2px;
+}
+.group-editor-field .field-control input {
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  padding: 7px 10px !important;
+  font-size: 12px;
+  color: var(--ui-text);
+  background: transparent;
+  border: 0;
+}
+.group-editor-field .field-control .icon-button {
+  position: static;
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.group-editor-add {
+  align-self: flex-start;
+}
+.group-editor .helper.error {
+  color: var(--ui-danger, #e5484d);
+  font-size: 12px;
+}
+@media (max-width: 560px) {
+  .group-editor-field {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .group-editor-site {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1147,6 +1147,28 @@ const dictionary: Dictionary = {
   'La sincronizzazione tra più PC tramite una cartella cloud (OneDrive, Google Drive, Dropbox…) è ancora sperimentale: tieni sempre una copia di sicurezza e, se noti un problema, segnalalo su github.com/jesseaims/Jesse-Archive/issues.':
     'クラウドフォルダー（OneDrive、Google Drive、Dropbox など）を使った複数の PC 間の同期はまだ試験的です。常にバックアップを残し、問題に気づいたら github.com/jesseaims/Jesse-Archive/issues で報告してください。',
   'Notizia importante': '重要なお知らせ',
+  'Aggiungi un account a questo gruppo': 'このグループにアカウントを追加',
+  'Applica a tutti': 'すべてに適用',
+  'Apri tutti i dettagli (note, TOTP, cartella)': 'すべての詳細を開く（メモ、TOTP、フォルダー）',
+  'Chiudere senza salvare le modifiche?': '変更を保存せずに閉じますか？',
+  'Chiudi senza salvare': '保存せずに閉じる',
+  'Dai un nome a ogni account': '各アカウントに名前を付けてください',
+  'Genera una nuova password': '新しいパスワードを生成',
+  'Gli account con un sito diverso passeranno al gruppo di quel sito quando salvi.':
+    'サイトが異なるアカウントは、保存するとそのサイトのグループに移動します。',
+  'Gli account hanno siti diversi': 'アカウントごとにサイトが異なります',
+  'Gruppo salvato': 'グループを保存しました',
+  'Invariata: scrivi per cambiarla': '変更なし：入力すると変更されます',
+  'Modifica tutti ({n})': 'すべて編集（{n}）',
+  'Modifica tutti gli account di {name}': '{name} のすべてのアカウントを編集',
+  Modificato: '変更済み',
+  'Nessuna modifica': '変更はありません',
+  'Nome account': 'アカウント名',
+  Nuovo: '新規',
+  'Salva modifiche ({n})': '変更を保存（{n}）',
+  'Sito web': 'ウェブサイト',
+  'Sito web di tutti gli account': 'すべてのアカウントのウェブサイト',
+  'Nessuna modifica da salvare': '保存する変更はありません',
 };
 
 export default dictionary;

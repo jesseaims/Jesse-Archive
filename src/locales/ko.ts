@@ -1131,6 +1131,28 @@ const dictionary: Dictionary = {
   'La sincronizzazione tra più PC tramite una cartella cloud (OneDrive, Google Drive, Dropbox…) è ancora sperimentale: tieni sempre una copia di sicurezza e, se noti un problema, segnalalo su github.com/jesseaims/Jesse-Archive/issues.':
     '클라우드 폴더(OneDrive, Google Drive, Dropbox 등)를 통한 여러 PC 간 동기화는 아직 실험적입니다. 항상 백업 사본을 보관하고, 문제가 있으면 github.com/jesseaims/Jesse-Archive/issues 에 알려 주세요.',
   'Notizia importante': '중요 소식',
+  'Aggiungi un account a questo gruppo': '이 그룹에 계정 추가',
+  'Applica a tutti': '모두에 적용',
+  'Apri tutti i dettagli (note, TOTP, cartella)': '모든 세부 정보 열기(메모, TOTP, 폴더)',
+  'Chiudere senza salvare le modifiche?': '변경 사항을 저장하지 않고 닫을까요?',
+  'Chiudi senza salvare': '저장하지 않고 닫기',
+  'Dai un nome a ogni account': '모든 계정에 이름을 입력하세요',
+  'Genera una nuova password': '새 비밀번호 생성',
+  'Gli account con un sito diverso passeranno al gruppo di quel sito quando salvi.':
+    '사이트가 다른 계정은 저장하면 해당 사이트 그룹으로 이동합니다.',
+  'Gli account hanno siti diversi': '계정마다 사이트가 다릅니다',
+  'Gruppo salvato': '그룹이 저장됨',
+  'Invariata: scrivi per cambiarla': '변경 없음: 입력하면 변경됩니다',
+  'Modifica tutti ({n})': '모두 편집({n})',
+  'Modifica tutti gli account di {name}': '{name}의 모든 계정 편집',
+  Modificato: '수정됨',
+  'Nessuna modifica': '변경 사항 없음',
+  'Nome account': '계정 이름',
+  Nuovo: '새 계정',
+  'Salva modifiche ({n})': '변경 사항 저장({n})',
+  'Sito web': '웹사이트',
+  'Sito web di tutti gli account': '모든 계정의 웹사이트',
+  'Nessuna modifica da salvare': '저장할 변경 사항이 없습니다',
 };
 
 export default dictionary;

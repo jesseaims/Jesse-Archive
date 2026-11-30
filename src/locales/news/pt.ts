@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Portuguese (Brazil) titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'group-editor': [
+    'Edite juntas todas as contas de um grupo',
+    'Na página Contas cada cartão tem “Editar todas” (ou o lápis, ou um clique no nome do grupo): abre uma janela com todas as contas daquele site ou app, onde você muda o nome, o usuário, a senha e o site de cada uma e salva tudo com um clique. Com “Site de todas as contas” e “Aplicar a todas” você muda o site de todas as contas de uma vez, e dali também pode adicionar uma nova conta ao grupo. As senhas ficam ocultas até você mostrá-las e só mudam se você digitar uma nova.',
+  ],
   'quick-search-open': [
     'Busca rápida sem mensagens erradas',
     'Ao abrir a busca rápida logo depois de desbloquear o cofre, a mensagem “Cofre bloqueado” podia aparecer por um instante antes dos resultados. Agora a janela mostra direto o estado certo.',

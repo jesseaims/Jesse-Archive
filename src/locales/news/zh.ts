@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Simplified Chinese titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'group-editor': [
+    '一起编辑组内的所有账户',
+    '在“账户”页面，每张卡片都有“全部编辑”（也可以点铅笔或组名）：会打开一个窗口，列出该网站或应用的所有账户，你可以修改每个账户的名称、用户名、密码和网站，并一键全部保存。使用“所有账户的网站”和“应用到全部”可以一次更改所有账户的网站，还可以在这里向组中添加新账户。密码在你显示之前保持隐藏，只有输入新密码时才会更改。',
+  ],
   'quick-search-open': [
     '快速搜索不再显示错误提示',
     '在解锁保险库后立即打开快速搜索时，结果出现前可能会短暂显示“保险库已锁定”。现在窗口会直接显示正确的状态。',

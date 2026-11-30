@@ -341,6 +341,84 @@ fn ts(v: &V) -> f64 {
     }
     0.
 }
+/// Adds or updates one item from the editor's body (`item`, and each entry of `items`):
+/// fields not sent stay as they are, `group` sets the account's site/app group.
+fn put_item(d: &mut V, b: &V) -> Res<String> {
+    let mut it = d["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|x| s(x, "id") == s(b, "id") && !s(b, "id").is_empty())
+        .cloned()
+        .unwrap_or(json!({"id":id(),"created":now(),"trashed":null,"shared":false,"f":{}}));
+    if fields(s(&it, "type")).is_none() && fields(s(b, "type")).is_none() {
+        return Err("Tipo non valido".into());
+    }
+    let same_type = b.get("type").is_none_or(|t| *t == it["type"]);
+    for k in ["type", "title", "folder", "fav", "notes"] {
+        if let Some(v) = b.get(k) {
+            it[k] = v.clone()
+        }
+    }
+    if let Some(f) = b.get("f") {
+        // The window does not receive the secrets: a field it does not send
+        // stays as it is (an empty value clears it). A new category starts
+        // from the fields sent.
+        match (same_type, it["f"].as_object_mut(), f.as_object()) {
+            (true, Some(old), Some(new)) => {
+                for (k, v) in new {
+                    old.insert(k.clone(), v.clone());
+                }
+            }
+            _ => it["f"] = f.clone(),
+        }
+    }
+    it["title"] = json!(s(&it, "title").trim().to_string());
+    if s(&it, "title").is_empty() {
+        it["title"] = json!("Senza titolo")
+    }
+    it["updated"] = json!(now());
+    if let Some(g) = b.get("group") {
+        let gk = s(g, "key");
+        if !gk.is_empty() && s(&it, "type") == "login" {
+            let gk: String = gk.chars().take(200).collect();
+            it["gk"] = json!(gk);
+            it["src"] = json!(if s(g, "src").is_empty() {
+                "web"
+            } else {
+                s(g, "src")
+            });
+            let ic = s(g, "icon");
+            let ic = if ic.starts_with("data:image/") && ic.len() < 250000 {
+                ic
+            } else {
+                ""
+            };
+            if d["groups"].get(&gk).is_none() {
+                obj(d,"groups").insert(gk.clone(),json!({"name":if s(g,"name").is_empty(){gk.as_str()}else{s(g,"name")},"src":it["src"],"icon":ic,"upd":now()}));
+            } else if !ic.is_empty() {
+                d["groups"][&gk]["icon"] = json!(ic);
+                d["groups"][&gk]["upd"] = json!(now())
+            }
+        }
+    }
+    let iid = s(&it, "id").to_string();
+    if let Some(x) = arr(d, "items").iter_mut().find(|x| s(x, "id") == iid) {
+        *x = it.clone()
+    } else {
+        arr(d, "items").push(it.clone())
+    }
+    if let Some(sf) = secret(s(&it, "type")) {
+        link(d, &it, s(&it["f"], sf))
+    }
+    for p in arr(d, "passwords") {
+        if s(p, "item_id") == iid {
+            p["item_title"] = it["title"].clone();
+            p["item_type"] = it["type"].clone()
+        }
+    }
+    Ok(iid)
+}
 fn link(d: &mut V, it: &V, value: &str) {
     let ps = arr(d, "passwords");
     let iid = s(it, "id");
@@ -1279,86 +1357,28 @@ impl Vault {
                 Ok(json!({ "ids": ids }))
             }
             "item" => {
-                let mut it = self.data["items"]
-                    .as_array()
-                    .unwrap()
-                    .iter()
-                    .find(|x| s(x, "id") == s(&b, "id") && !s(&b, "id").is_empty())
-                    .cloned()
-                    .unwrap_or(
-                        json!({"id":id(),"created":now(),"trashed":null,"shared":false,"f":{}}),
-                    );
-                if fields(s(&it, "type")).is_none() && fields(s(&b, "type")).is_none() {
-                    return Err("Tipo non valido".into());
-                }
-                let same_type = b.get("type").is_none_or(|t| *t == it["type"]);
-                for k in ["type", "title", "folder", "fav", "notes"] {
-                    if let Some(v) = b.get(k) {
-                        it[k] = v.clone()
-                    }
-                }
-                if let Some(f) = b.get("f") {
-                    // The window does not receive the secrets: a field it does not send
-                    // stays as it is (an empty value clears it). A new category starts
-                    // from the fields sent.
-                    match (same_type, it["f"].as_object_mut(), f.as_object()) {
-                        (true, Some(old), Some(new)) => {
-                            for (k, v) in new {
-                                old.insert(k.clone(), v.clone());
-                            }
-                        }
-                        _ => it["f"] = f.clone(),
-                    }
-                }
-                it["title"] = json!(s(&it, "title").trim().to_string());
-                if s(&it, "title").is_empty() {
-                    it["title"] = json!("Senza titolo")
-                }
-                it["updated"] = json!(now());
-                if let Some(g) = b.get("group") {
-                    let gk = s(g, "key");
-                    if !gk.is_empty() && s(&it, "type") == "login" {
-                        let gk: String = gk.chars().take(200).collect();
-                        it["gk"] = json!(gk);
-                        it["src"] = json!(if s(g, "src").is_empty() {
-                            "web"
-                        } else {
-                            s(g, "src")
-                        });
-                        let ic = s(g, "icon");
-                        let ic = if ic.starts_with("data:image/") && ic.len() < 250000 {
-                            ic
-                        } else {
-                            ""
-                        };
-                        if self.data["groups"].get(&gk).is_none() {
-                            obj(&mut self.data,"groups").insert(gk.clone(),json!({"name":if s(g,"name").is_empty(){gk.as_str()}else{s(g,"name")},"src":it["src"],"icon":ic,"upd":now()}));
-                        } else if !ic.is_empty() {
-                            self.data["groups"][&gk]["icon"] = json!(ic);
-                            self.data["groups"][&gk]["upd"] = json!(now())
-                        }
-                    }
-                }
-                let iid = s(&it, "id").to_string();
-                if let Some(x) = arr(&mut self.data, "items")
-                    .iter_mut()
-                    .find(|x| s(x, "id") == iid)
-                {
-                    *x = it.clone()
-                } else {
-                    arr(&mut self.data, "items").push(it.clone())
-                }
-                if let Some(sf) = secret(s(&it, "type")) {
-                    link(&mut self.data, &it, s(&it["f"], sf))
-                }
-                for p in arr(&mut self.data, "passwords") {
-                    if s(p, "item_id") == iid {
-                        p["item_title"] = it["title"].clone();
-                        p["item_type"] = it["type"].clone()
-                    }
-                }
+                // A failed write keeps the change in memory: it is retried at the next
+                // sync (a_failed_write_is_retried_at_the_next_sync).
+                let iid = put_item(&mut self.data, &b)?;
                 self.save()?;
                 Ok(json!({"id":iid,"state":self.state()}))
+            }
+            "items" => {
+                // Several accounts edited together (the group editor), in one write. All
+                // are checked on a copy first: one invalid entry applies none of them. A
+                // failed write is retried at the next sync, as for "item".
+                let list = array(&b, "items");
+                if list.is_empty() || list.len() > 500 {
+                    return Err("Nessuna modifica da salvare".into());
+                }
+                let mut d = self.data.clone();
+                let ids = list
+                    .iter()
+                    .map(|x| put_item(&mut d, x))
+                    .collect::<Res<Vec<_>>>()?;
+                self.data = d;
+                self.save()?;
+                Ok(json!({"ids":ids,"state":self.state()}))
             }
             "trash" => {
                 let it = self.find(s(&b, "id"))?;
@@ -5034,6 +5054,63 @@ mod vault_tests {
         v.call("backup_info", json!({})).unwrap();
         v.call("health", json!({})).unwrap();
         assert!(now() - v.last > 3. * 60.);
+        fs::remove_dir_all(dir).unwrap();
+    }
+    #[test]
+    fn group_editor_saves_every_account_or_none() {
+        let (mut v, dir) = test_vault();
+        v.call("create", json!({"password": "password-uno"}))
+            .unwrap();
+        let mut ids = vec![];
+        for (title, pw) in [("uno", "segreto-uno"), ("due", "segreto-due")] {
+            let r = v
+                .call(
+                    "item",
+                    json!({"type": "login", "title": title,
+                        "f": {"url": "https://vecchio.test", "username": title, "password": pw}}),
+                )
+                .unwrap();
+            ids.push(s(&r, "id").to_string());
+        }
+        let item = |v: &Vault, id: &str| {
+            array(&v.data, "items")
+                .iter()
+                .find(|i| s(i, "id") == id)
+                .cloned()
+                .unwrap()
+        };
+        // New site for both (passwords not sent: kept) and a new account in the group.
+        let group = json!({"key": "web:nuovo.test", "name": "nuovo.test", "src": "web"});
+        let r = v
+            .call(
+                "items",
+                json!({"items": [
+                    {"id": ids[0], "f": {"url": "https://nuovo.test"}, "group": group},
+                    {"id": ids[1], "title": "due bis", "f": {"url": "https://nuovo.test"}, "group": group},
+                    {"type": "login", "title": "tre", "f": {"url": "https://nuovo.test", "username": "tre"}, "group": group},
+                ]}),
+            )
+            .unwrap();
+        assert_eq!(array(&r, "ids").len(), 3);
+        let first = item(&v, &ids[0]);
+        assert_eq!(s(&first["f"], "url"), "https://nuovo.test");
+        assert_eq!(s(&first["f"], "password"), "segreto-uno");
+        assert_eq!(s(&first, "gk"), "web:nuovo.test");
+        assert_eq!(s(&item(&v, &ids[1]), "title"), "due bis");
+        assert_eq!(array(&v.data, "items").len(), 3);
+        // One invalid entry: nothing of the request is applied.
+        let before = v.data.clone();
+        assert!(v
+            .call(
+                "items",
+                json!({"items": [
+                    {"id": ids[0], "title": "cambiato"},
+                    {"type": "sconosciuto", "title": "x"},
+                ]}),
+            )
+            .is_err());
+        assert_eq!(v.data, before);
+        assert!(v.call("items", json!({"items": []})).is_err());
         fs::remove_dir_all(dir).unwrap();
     }
 }
