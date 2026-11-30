@@ -1101,7 +1101,7 @@ const dictionary: Dictionary = {
   'Gli account hanno siti diversi': '这些账户的网站不同',
   'Gruppo salvato': '组已保存',
   'Invariata: scrivi per cambiarla': '未更改：输入即可修改',
-  'Modifica tutti ({n})': '全部编辑（{n}）',
+  'Modifica tutti': '全部编辑',
   'Modifica tutti gli account di {name}': '编辑 {name} 的所有账户',
   Modificato: '已修改',
   'Nessuna modifica': '没有更改',

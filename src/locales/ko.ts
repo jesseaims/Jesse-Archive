@@ -1143,7 +1143,7 @@ const dictionary: Dictionary = {
   'Gli account hanno siti diversi': '계정마다 사이트가 다릅니다',
   'Gruppo salvato': '그룹이 저장됨',
   'Invariata: scrivi per cambiarla': '변경 없음: 입력하면 변경됩니다',
-  'Modifica tutti ({n})': '모두 편집({n})',
+  'Modifica tutti': '모두 편집',
   'Modifica tutti gli account di {name}': '{name}의 모든 계정 편집',
   Modificato: '수정됨',
   'Nessuna modifica': '변경 사항 없음',

@@ -4122,17 +4122,64 @@ input[type='password']::-webkit-credentials-auto-fill-button {
 .account-group-head .group-title:hover strong {
   text-decoration: underline;
 }
-.account-group-head .group-edit-all {
+/* Group card: edit, favorite and delete as one compact toolbar on the right. */
+.account-group-head .group-title {
+  flex: 1;
+}
+.account-group-head .group-title small {
+  white-space: nowrap;
+}
+.group-tools {
+  display: flex;
+  align-items: center;
+  gap: 1px;
   margin-left: auto;
+  flex: none;
+}
+.group-tools .icon-button {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border-radius: 7px;
+}
+.group-actions {
+  flex-wrap: nowrap;
+}
+.group-actions .group-delete-account {
   width: 30px;
-  height: 30px;
+  min-width: 30px;
+  padding: 0;
+  justify-content: center;
 }
-.account-group-head .group-edit-all + .group-fav {
-  margin-left: 0;
+.account-group-foot {
+  justify-content: space-between;
+  padding: 6px 10px;
 }
-.group-edit-all-wide {
-  width: 100%;
-  min-height: 29px;
+.group-pager {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.group-pager:only-child {
+  margin: 0 auto;
+}
+.group-edit-all-foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ui-accent);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.group-edit-all-foot:hover {
+  background: var(--ui-selected);
 }
 .group-editor {
   width: min(640px, 100%);
@@ -4154,6 +4201,9 @@ input[type='password']::-webkit-credentials-auto-fill-button {
   display: flex;
   align-items: flex-end;
   gap: 10px;
+  padding: 12px 14px;
+  border: 1px dashed var(--ui-border);
+  border-radius: 12px;
 }
 .group-editor-site .secondary {
   flex: none;

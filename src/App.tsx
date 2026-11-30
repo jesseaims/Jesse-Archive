@@ -314,42 +314,44 @@ function AccountGroups({
                 <strong>{label}</strong>
                 <small>{t('{n} account', { n: rows.length })}</small>
               </button>
-              <button
-                type="button"
-                className="icon-button group-edit-all"
-                title={t('Modifica tutti gli account di {name}', { name: label })}
-                aria-label={t('Modifica tutti gli account di {name}', { name: label })}
-                onClick={() => onEditGroup(key, label)}
-              >
-                <Pencil size={15} />
-              </button>
-              <button
-                type="button"
-                className={`icon-button favorite group-fav ${rows.every((r) => r.fav) ? 'on' : ''}`}
-                title={
-                  rows.every((r) => r.fav)
-                    ? t('Rimuovi il gruppo {name} dai preferiti', { name: label })
-                    : t('Aggiungi il gruppo {name} ai preferiti', { name: label })
-                }
-                aria-label={
-                  rows.every((r) => r.fav)
-                    ? t('Rimuovi il gruppo {name} dai preferiti', { name: label })
-                    : t('Aggiungi il gruppo {name} ai preferiti', { name: label })
-                }
-                aria-pressed={rows.every((r) => r.fav)}
-                onClick={() => void onFavorite(ids, !rows.every((r) => r.fav))}
-              >
-                <Star size={16} fill={rows.every((r) => r.fav) ? 'currentColor' : 'none'} />
-              </button>
-              <button
-                type="button"
-                className="icon-button danger group-delete"
-                title={t("Elimina l'intero gruppo {name}", { name: label })}
-                aria-label={t("Elimina l'intero gruppo {name}", { name: label })}
-                onClick={() => void onDeleteGroup(key, label)}
-              >
-                <Trash2 size={16} />
-              </button>
+              <div className="group-tools">
+                <button
+                  type="button"
+                  className="icon-button group-edit-all"
+                  title={t('Modifica tutti gli account di {name}', { name: label })}
+                  aria-label={t('Modifica tutti gli account di {name}', { name: label })}
+                  onClick={() => onEditGroup(key, label)}
+                >
+                  <Pencil size={15} />
+                </button>
+                <button
+                  type="button"
+                  className={`icon-button favorite group-fav ${rows.every((r) => r.fav) ? 'on' : ''}`}
+                  title={
+                    rows.every((r) => r.fav)
+                      ? t('Rimuovi il gruppo {name} dai preferiti', { name: label })
+                      : t('Aggiungi il gruppo {name} ai preferiti', { name: label })
+                  }
+                  aria-label={
+                    rows.every((r) => r.fav)
+                      ? t('Rimuovi il gruppo {name} dai preferiti', { name: label })
+                      : t('Aggiungi il gruppo {name} ai preferiti', { name: label })
+                  }
+                  aria-pressed={rows.every((r) => r.fav)}
+                  onClick={() => void onFavorite(ids, !rows.every((r) => r.fav))}
+                >
+                  <Star size={16} fill={rows.every((r) => r.fav) ? 'currentColor' : 'none'} />
+                </button>
+                <button
+                  type="button"
+                  className="icon-button danger group-delete"
+                  title={t("Elimina l'intero gruppo {name}", { name: label })}
+                  aria-label={t("Elimina l'intero gruppo {name}", { name: label })}
+                  onClick={() => void onDeleteGroup(key, label)}
+                >
+                  <Trash2 size={16} />
+                </button>
+              </div>
             </div>
             <div className="account-group-body">
               <div className="account-name-row">
@@ -444,23 +446,15 @@ function AccountGroups({
                   </>
                 )}
               </div>
-              {rows.length > 1 && (
-                <button
-                  type="button"
-                  className="secondary group-edit-all-wide"
-                  onClick={() => onEditGroup(key, label)}
-                >
-                  <Pencil size={14} /> {t('Modifica tutti ({n})', { n: rows.length })}
-                </button>
-              )}
               <div className="group-actions">
                 <button
                   type="button"
                   className="secondary group-delete-account"
                   title={t("Elimina solo l'account {name}", { name: it.title })}
+                  aria-label={t("Elimina solo l'account {name}", { name: it.title })}
                   onClick={() => void onDeleteAccount(it)}
                 >
-                  <Trash2 size={14} /> {t('Elimina account')}
+                  <Trash2 size={14} />
                 </button>
                 <button className="group-edit secondary" onClick={() => openItem(it)}>
                   {t('Apri account')} <ArrowRight size={14} />
@@ -468,31 +462,43 @@ function AccountGroups({
               </div>
             </div>
             <div className="account-group-foot">
-              <button
-                aria-label={t('Account precedente {name}', { name: label })}
-                disabled={index === 0}
-                className="icon-button"
-                onClick={() => {
-                  setRevealed({});
-                  setPageBy((p) => ({ ...p, [key]: index - 1 }));
-                }}
-              >
-                ‹
-              </button>
-              <span>
-                {index + 1} / {rows.length}
-              </span>
-              <button
-                aria-label={t('Account successivo {name}', { name: label })}
-                disabled={index >= rows.length - 1}
-                className="icon-button"
-                onClick={() => {
-                  setRevealed({});
-                  setPageBy((p) => ({ ...p, [key]: index + 1 }));
-                }}
-              >
-                ›
-              </button>
+              <div className="group-pager">
+                <button
+                  aria-label={t('Account precedente {name}', { name: label })}
+                  disabled={index === 0}
+                  className="icon-button"
+                  onClick={() => {
+                    setRevealed({});
+                    setPageBy((p) => ({ ...p, [key]: index - 1 }));
+                  }}
+                >
+                  ‹
+                </button>
+                <span>
+                  {index + 1} / {rows.length}
+                </span>
+                <button
+                  aria-label={t('Account successivo {name}', { name: label })}
+                  disabled={index >= rows.length - 1}
+                  className="icon-button"
+                  onClick={() => {
+                    setRevealed({});
+                    setPageBy((p) => ({ ...p, [key]: index + 1 }));
+                  }}
+                >
+                  ›
+                </button>
+              </div>
+              {rows.length > 1 && (
+                <button
+                  type="button"
+                  className="group-edit-all-foot"
+                  title={t('Modifica tutti gli account di {name}', { name: label })}
+                  onClick={() => onEditGroup(key, label)}
+                >
+                  <Pencil size={13} /> {t('Modifica tutti')}
+                </button>
+              )}
             </div>
           </section>
         );

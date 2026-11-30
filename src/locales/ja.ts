@@ -1159,7 +1159,7 @@ const dictionary: Dictionary = {
   'Gli account hanno siti diversi': 'アカウントごとにサイトが異なります',
   'Gruppo salvato': 'グループを保存しました',
   'Invariata: scrivi per cambiarla': '変更なし：入力すると変更されます',
-  'Modifica tutti ({n})': 'すべて編集（{n}）',
+  'Modifica tutti': 'すべて編集',
   'Modifica tutti gli account di {name}': '{name} のすべてのアカウントを編集',
   Modificato: '変更済み',
   'Nessuna modifica': '変更はありません',

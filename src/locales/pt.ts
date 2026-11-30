@@ -1169,7 +1169,7 @@ const dictionary: Dictionary = {
   'Gli account hanno siti diversi': 'As contas têm sites diferentes',
   'Gruppo salvato': 'Grupo salvo',
   'Invariata: scrivi per cambiarla': 'Sem alteração: digite para mudar',
-  'Modifica tutti ({n})': 'Editar todas ({n})',
+  'Modifica tutti': 'Editar todas',
   'Modifica tutti gli account di {name}': 'Editar todas as contas de {name}',
   Modificato: 'Alterada',
   'Nessuna modifica': 'Nenhuma alteração',

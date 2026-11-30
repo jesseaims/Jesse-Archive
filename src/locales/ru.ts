@@ -1167,7 +1167,7 @@ const dictionary: Dictionary = {
   'Gli account hanno siti diversi': 'У аккаунтов разные сайты',
   'Gruppo salvato': 'Группа сохранена',
   'Invariata: scrivi per cambiarla': 'Без изменений: введите, чтобы изменить',
-  'Modifica tutti ({n})': 'Изменить все ({n})',
+  'Modifica tutti': 'Изменить все',
   'Modifica tutti gli account di {name}': 'Изменить все аккаунты {name}',
   Modificato: 'Изменён',
   'Nessuna modifica': 'Нет изменений',
