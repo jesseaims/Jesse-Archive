@@ -49,7 +49,7 @@ const MEMBERS = [
 ];
 const VAULT = { items: MEMBERS, groups: { [KEY]: { name: 'Vecchio', icon: '' } }, settings: {} };
 
-async function setup() {
+async function setup({ members = MEMBERS, lang = 'it' } = {}) {
   const dom = new JSDOM('<div id="root"></div>', {
     url: 'http://localhost/',
     runScripts: 'outside-only',
@@ -76,10 +76,12 @@ async function setup() {
   const H = w.Harness;
   // Plain data is copied into the page realm.
   const data = (v) => w.JSON.parse(JSON.stringify(v));
+  // Applied at once; saving it needs the Tauri backend, absent here.
+  await H.setLanguage(lang).catch(() => {});
   await H.mount(w.document.getElementById('root'), {
     groupKey: KEY,
     label: 'Vecchio',
-    members: data(MEMBERS),
+    members: data(members),
     vault: data(VAULT),
     save: async (items, webKeys) => {
       calls.save.push({ items: JSON.parse(JSON.stringify(items)), webKeys: [...webKeys] });
@@ -130,6 +132,15 @@ test('lists every account of the group with its own fields', async () => {
   // Different sites: the shared field starts empty.
   assert.equal(d.$('.group-editor-site input').value, '');
   assert.equal(d.button('Nessuna modifica').disabled, true);
+});
+
+test('the account count uses the singular for one account', async () => {
+  const count = async (lang, members) =>
+    (await setup({ lang, members })).$('.group-editor-title small').textContent;
+  const one = { it: '1 account', en: '1 account', es: '1 cuenta', fr: '1 compte', de: '1 Konto', pt: '1 conta' };
+  for (const [lang, text] of Object.entries(one))
+    assert.equal(await count(lang, MEMBERS.slice(0, 1)), text);
+  assert.equal(await count('en', MEMBERS), '2 accounts');
 });
 
 test('one site for all the accounts: only the site is sent, in one request', async () => {

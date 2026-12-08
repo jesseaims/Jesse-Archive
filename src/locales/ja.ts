@@ -113,6 +113,7 @@ const dictionary: Dictionary = {
   'Elenco dei siti esclusi non valido': '除外サイトのリストが無効です',
   ' · Condiviso': ' · 共有済み',
   '…e altri {n}': '…ほか {n} 件',
+  '1 account': '1 件のアカウント',
   '{n} account': '{n} 件のアカウント',
   '{site} chiede di creare una passkey per {account}. Verrà salvata cifrata nel vault di Jesse’s Archive.':
     '{site} が {account} のパスキーの作成を求めています。パスキーは Jesse’s Archive の保管庫に暗号化して保存されます。',
@@ -311,6 +312,7 @@ const dictionary: Dictionary = {
   'Elimina definitivamente': '完全に削除',
   'Elimina definitivamente ({n})': '完全に削除 ({n})',
   'Elimina definitivamente tutti gli elementi nel cestino': 'ごみ箱内のすべての項目を完全に削除',
+  'Elimina il gruppo (1 account)': 'グループを削除 (1 件のアカウント)',
   'Elimina il gruppo ({n} account)': 'グループを削除 ({n} 件のアカウント)',
   "Elimina l'intero gruppo {name}": 'グループ {name} 全体を削除',
   'Elimina password': 'パスワードを削除',

@@ -108,6 +108,7 @@ const dictionary: Dictionary = {
   'Elenco dei siti esclusi non valido': '排除网站列表无效',
   ' · Condiviso': ' · 已共享',
   '…e altri {n}': '…还有 {n} 个',
+  '1 account': '1 个账户',
   '{n} account': '{n} 个账户',
   '{site} chiede di creare una passkey per {account}. Verrà salvata cifrata nel vault di Jesse’s Archive.':
     '{site} 想为 {account} 创建通行密钥。它将加密保存在 Jesse’s Archive 保险库中。',
@@ -299,6 +300,7 @@ const dictionary: Dictionary = {
   'Elimina definitivamente': '永久删除',
   'Elimina definitivamente ({n})': '永久删除（{n}）',
   'Elimina definitivamente tutti gli elementi nel cestino': '永久删除回收站中的所有项目',
+  'Elimina il gruppo (1 account)': '删除该组（1 个账户）',
   'Elimina il gruppo ({n} account)': '删除该组（{n} 个账户）',
   "Elimina l'intero gruppo {name}": '删除整个组 {name}',
   'Elimina password': '删除密码',
