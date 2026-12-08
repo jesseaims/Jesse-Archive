@@ -15,3 +15,4 @@ export async function mount(container: HTMLElement, props: ComponentProps<typeof
   });
 }
 export { act };
+export { setLanguage } from '../../src/i18n';

@@ -113,6 +113,7 @@ const dictionary: Dictionary = {
   'Elenco dei siti esclusi non valido': 'Invalid list of excluded sites',
   ' · Condiviso': ' · Shared',
   '…e altri {n}': '…and {n} more',
+  '1 account': '1 account',
   '{n} account': '{n} accounts',
   '{site} chiede di creare una passkey per {account}. Verrà salvata cifrata nel vault di Jesse’s Archive.':
     '{site} wants to create a passkey for {account}. It will be stored encrypted in the Jesse’s Archive vault.',
@@ -310,6 +311,7 @@ const dictionary: Dictionary = {
   'Elimina definitivamente ({n})': 'Delete permanently ({n})',
   'Elimina definitivamente tutti gli elementi nel cestino':
     'Permanently delete all items in the trash',
+  'Elimina il gruppo (1 account)': 'Delete the group (1 account)',
   'Elimina il gruppo ({n} account)': 'Delete the group ({n} accounts)',
   "Elimina l'intero gruppo {name}": 'Delete the whole group {name}',
   'Elimina password': 'Delete password',

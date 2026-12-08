@@ -6,6 +6,7 @@
  * Everything is dropped when the window hides or the vault locks.
  */
 import { t, translateMessage } from '../i18n';
+import { accountCount } from '../plurals';
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent, ReactNode } from 'react';
 import { invoke } from '@tauri-apps/api/core';
@@ -502,7 +503,7 @@ export default function QuickSearch() {
             <div className="qs-preview-group">
               <GroupLogo icon={row.group.icon} groupKey={row.group.key} name={row.group.service} />
               <strong>{row.group.service}</strong>
-              <span>{t('{n} account', { n: row.group.accounts.length })}</span>
+              <span>{accountCount(row.group.accounts.length)}</span>
               <p>{t('Premi Invio per vedere gli account.')}</p>
             </div>
           ) : (
@@ -602,7 +603,7 @@ function RowContent({ row }: { row: Row }) {
         <GroupLogo icon={row.group.icon} groupKey={row.group.key} name={row.group.service} />
         <span className="qs-row-text">
           <strong>{row.group.service}</strong>
-          <small>{row.group.domain || t('{n} account', { n: row.group.accounts.length })}</small>
+          <small>{row.group.domain || accountCount(row.group.accounts.length)}</small>
         </span>
         <span className="qs-count">{row.group.accounts.length}</span>
         {row.expanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}

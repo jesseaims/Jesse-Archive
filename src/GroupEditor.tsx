@@ -3,6 +3,7 @@ import { ArrowRight, Copy, Eye, EyeOff, Plus, Trash2, Wand2, X } from 'lucide-re
 import GroupLogo from './GroupLogo';
 import { savedGroupKey, sourceOf } from './groups';
 import { t } from './i18n';
+import { accountCount } from './plurals';
 import type { Item, State } from './types';
 
 /** One account of the group as edited here. `password` is undefined until the user
@@ -192,7 +193,7 @@ export default function GroupEditor({
             <GroupLogo icon={vault.groups?.[groupKey]?.icon} groupKey={groupKey} name={label} />
             <div>
               <h2 id="group-editor-title">{label}</h2>
-              <small>{t('{n} account', { n: rows.length })}</small>
+              <small>{accountCount(rows.length)}</small>
             </div>
           </div>
           <button

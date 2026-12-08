@@ -71,6 +71,7 @@ import BrowserSettings from './BrowserSettings';
 import BackupHistory from './BackupHistory';
 import GroupEditor from './GroupEditor';
 import { groupFor, savedGroupKey } from './groups';
+import { accountCount, deleteGroupLabel } from './plurals';
 import GroupLogo from './GroupLogo';
 import type { QuickOpen } from './quick-search/actions';
 import QuickSearchSettings from './quick-search/QuickSearchSettings';
@@ -312,7 +313,7 @@ function AccountGroups({
                 onClick={() => onEditGroup(key, label)}
               >
                 <strong>{label}</strong>
-                <small>{t('{n} account', { n: rows.length })}</small>
+                <small>{accountCount(rows.length)}</small>
               </button>
               <div className="group-tools">
                 <button
@@ -1166,7 +1167,7 @@ export default function App() {
       {
         title: t('Conferma eliminazione del gruppo'),
         danger: true,
-        confirmLabel: t('Elimina il gruppo ({n} account)', { n }),
+        confirmLabel: deleteGroupLabel(n),
       },
     );
     if (!second) return;
@@ -2137,9 +2138,9 @@ export default function App() {
                       <strong>{g.name || key}</strong>
                       <span>
                         {key} ·{' '}
-                        {t('{n} account', {
-                          n: vault.items.filter((i) => !i.trashed && groupFor(i) === key).length,
-                        })}
+                        {accountCount(
+                          vault.items.filter((i) => !i.trashed && groupFor(i) === key).length,
+                        )}
                       </span>
                     </div>
                     <button

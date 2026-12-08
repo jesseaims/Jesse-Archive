@@ -111,6 +111,7 @@ const dictionary: Dictionary = {
   'Elenco dei siti esclusi non valido': '제외된 사이트 목록이 올바르지 않습니다',
   ' · Condiviso': ' · 공유됨',
   '…e altri {n}': '…외 {n}개',
+  '1 account': '계정 1개',
   '{n} account': '계정 {n}개',
   '{site} chiede di creare una passkey per {account}. Verrà salvata cifrata nel vault di Jesse’s Archive.':
     '{site}에서 {account}의 패스키를 만들려고 합니다. 패스키는 Jesse’s Archive 보관함에 암호화되어 저장됩니다.',
@@ -306,6 +307,7 @@ const dictionary: Dictionary = {
   'Elimina definitivamente': '영구 삭제',
   'Elimina definitivamente ({n})': '영구 삭제({n})',
   'Elimina definitivamente tutti gli elementi nel cestino': '휴지통의 모든 항목 영구 삭제',
+  'Elimina il gruppo (1 account)': '그룹 삭제(계정 1개)',
   'Elimina il gruppo ({n} account)': '그룹 삭제(계정 {n}개)',
   "Elimina l'intero gruppo {name}": '{name} 그룹 전체 삭제',
   'Elimina password': '비밀번호 삭제',
