@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Simplified Chinese titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'crafted-data-crash': [
+    '加强对恶意网站和文件的防护',
+    '特制的网站或导入文件可能导致浏览器连接或应用关闭。问题出在一个外部库中，现已更新，且不会让他人访问你的密码。',
+  ],
   'singular-account-count': [
     '修正单个账户的数量显示',
     '在英语、西班牙语、法语、德语和葡萄牙语界面中，只有一个账户的组会错误地使用复数形式，例如“1 accounts”。现在应用在账户页面、快速搜索和其他窗口中都会使用单数形式。',

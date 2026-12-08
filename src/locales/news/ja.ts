@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Japanese titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'crafted-data-crash': [
+    '悪意のあるサイトやファイルへの対策を強化',
+    '細工されたサイトやインポートファイルによって、ブラウザーとの接続やアプリが終了することがありました。原因は外部ライブラリにあり、更新済みです。パスワードにアクセスされる問題ではありませんでした。',
+  ],
   'singular-account-count': [
     'アカウントが 1 件の場合の表記を修正',
     '英語、スペイン語、フランス語、ドイツ語、ポルトガル語では、アカウントが 1 件だけのグループが「1 accounts」のように複数形で表示されていました。アカウントページ、クイック検索、その他のウィンドウで単数形を使うようになりました。',

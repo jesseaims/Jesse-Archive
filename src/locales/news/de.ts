@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // German titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'crafted-data-crash': [
+    'Besserer Schutz vor bösartigen Websites und Dateien',
+    'Eine gezielt präparierte Website oder Importdatei konnte die Browserverbindung oder die App zum Absturz bringen. Das Problem lag in einer externen Bibliothek, die jetzt aktualisiert ist, und gab keinen Zugriff auf die Passwörter.',
+  ],
   'singular-account-count': [
     'Anzahl der Konten richtig geschrieben',
     'Auf Englisch, Spanisch, Französisch, Deutsch und Portugiesisch wurde eine Gruppe mit nur einem Konto im Plural angezeigt, zum Beispiel „1 Konten“. Die App verwendet jetzt auf der Seite Konten, in der Schnellsuche und in den anderen Fenstern den Singular.',

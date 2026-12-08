@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Korean titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'crafted-data-crash': [
+    '악성 사이트 및 파일에 대한 보호 강화',
+    '특수하게 조작된 사이트나 가져오기 파일로 인해 브라우저 연결이나 앱이 종료될 수 있었습니다. 문제는 외부 라이브러리에 있었으며 현재 업데이트되었고, 비밀번호에 접근할 수 있는 문제는 아니었습니다.',
+  ],
   'singular-account-count': [
     '계정이 하나일 때의 표기 수정',
     '영어, 스페인어, 프랑스어, 독일어, 포르투갈어에서 계정이 하나뿐인 그룹이 “1 accounts”처럼 복수형으로 표시되었습니다. 이제 계정 페이지, 빠른 검색 및 다른 창에서 단수형을 사용합니다.',

@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Spanish titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'crafted-data-crash': [
+    'Más protección frente a sitios y archivos maliciosos',
+    'Un sitio o un archivo de importación creado a propósito podía cerrar la conexión con el navegador o la aplicación. El problema estaba en una biblioteca externa, ya actualizada, y no daba acceso a las contraseñas.',
+  ],
   'singular-account-count': [
     'Número de cuentas escrito correctamente',
     'En inglés, español, francés, alemán y portugués, un grupo con una sola cuenta aparecía en plural, por ejemplo «1 cuentas». Ahora la aplicación usa el singular en la página Cuentas, en la búsqueda rápida y en las demás ventanas.',

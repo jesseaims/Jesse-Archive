@@ -18,6 +18,15 @@ export type NewsTranslations = Record<string, [title: string, description: strin
 
 export const NEWS_ENTRIES: NewsEntry[] = [
   {
+    id: 'crafted-data-crash',
+    addedAt: '2026-12-08T20:00:00+01:00',
+    version: '2.1.2',
+    title: 'Più protezione da siti e file malevoli',
+    description:
+      'Un sito o un file da importare costruito apposta poteva far chiudere il collegamento con il browser o l’app. Il problema era in una libreria esterna, ora aggiornata, e non dava accesso alle password.',
+    icon: 'shield',
+  },
+  {
     id: 'singular-account-count',
     addedAt: '2026-12-08T17:52:00+01:00',
     version: '2.1.1',
