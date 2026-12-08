@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // French titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'singular-account-count': [
+    'Nombre de comptes correctement écrit',
+    'En anglais, espagnol, français, allemand et portugais, un groupe avec un seul compte était indiqué au pluriel, par exemple « 1 comptes ». L’application utilise maintenant le singulier dans la page Comptes, dans la recherche rapide et dans les autres fenêtres.',
+  ],
   'group-editor': [
     'Modifiez ensemble tous les comptes d’un groupe',
     'Sur la page Comptes, chaque carte propose « Tout modifier » (ou le crayon, ou un clic sur le nom du groupe) : une fenêtre s’ouvre avec tous les comptes de ce site ou de cette application, où vous changez le nom, l’identifiant, le mot de passe et le site de chacun et enregistrez tout en un clic. Avec « Site web de tous les comptes » et « Appliquer à tous », vous changez le site de tous les comptes d’un coup, et vous pouvez aussi y ajouter un nouveau compte au groupe. Les mots de passe restent masqués tant que vous ne les affichez pas et ne changent que si vous en tapez un nouveau.',

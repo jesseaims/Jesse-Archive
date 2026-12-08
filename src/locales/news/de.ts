@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // German titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'singular-account-count': [
+    'Anzahl der Konten richtig geschrieben',
+    'Auf Englisch, Spanisch, Französisch, Deutsch und Portugiesisch wurde eine Gruppe mit nur einem Konto im Plural angezeigt, zum Beispiel „1 Konten“. Die App verwendet jetzt auf der Seite Konten, in der Schnellsuche und in den anderen Fenstern den Singular.',
+  ],
   'group-editor': [
     'Alle Konten einer Gruppe gemeinsam bearbeiten',
     'Auf der Seite Konten hat jede Karte „Alle bearbeiten“ (oder den Stift, oder ein Klick auf den Gruppennamen): Es öffnet sich ein Fenster mit allen Konten dieser Website oder App, in dem du Name, Benutzername, Passwort und Website jedes Kontos änderst und alles mit einem Klick speicherst. Mit „Website aller Konten“ und „Auf alle anwenden“ änderst du die Website aller Konten auf einmal, und dort kannst du der Gruppe auch ein neues Konto hinzufügen. Passwörter bleiben verborgen, bis du sie anzeigst, und ändern sich nur, wenn du ein neues eingibst.',

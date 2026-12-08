@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // English titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'singular-account-count': [
+    'Correct wording for a single account',
+    'In English, Spanish, French, German and Portuguese, a group with only one account was shown in the plural, for example “1 accounts”. The app now uses the singular on the Accounts page, in the quick search and in the other windows.',
+  ],
   'group-editor': [
     'Edit all the accounts of a group together',
     'On the Accounts page every card has “Edit all” (or the pencil, or a click on the group name): a window opens with all the accounts of that site or app, where you change the name, username, password and site of each one and save everything with one click. With “Website of all the accounts” and “Apply to all” you change the site of every account at once, and from there you can also add a new account to the group. Passwords stay hidden until you show them and change only if you type a new one.',

@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Portuguese (Brazil) titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'singular-account-count': [
+    'Número de contas escrito corretamente',
+    'Em inglês, espanhol, francês, alemão e português, um grupo com uma única conta aparecia no plural, por exemplo “1 contas”. Agora o aplicativo usa o singular na página Contas, na pesquisa rápida e nas outras janelas.',
+  ],
   'group-editor': [
     'Edite juntas todas as contas de um grupo',
     'Na página Contas cada cartão tem “Editar todas” (ou o lápis, ou um clique no nome do grupo): abre uma janela com todas as contas daquele site ou app, onde você muda o nome, o usuário, a senha e o site de cada uma e salva tudo com um clique. Com “Site de todas as contas” e “Aplicar a todas” você muda o site de todas as contas de uma vez, e dali também pode adicionar uma nova conta ao grupo. As senhas ficam ocultas até você mostrá-las e só mudam se você digitar uma nova.',
