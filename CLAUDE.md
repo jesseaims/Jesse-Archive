@@ -116,7 +116,7 @@ node --test tests/browser-host.test.mjs
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build-Setup-EXE.ps1 -SkipNpmInstall
 ```
 
-La procedura completa è `Build-Setup-EXE.ps1` (programma compilato senza pacchetto Tauri, poi Inno); `Build-Windows.ps1` e il comando Tauri diretto non includono da soli il confezionamento del componente browser. `npm ci` installa e può eseguire script di dipendenze; non è un controllo in sola lettura. Non eseguire `npm run build` durante un incarico strettamente documentale: il prebuild aggiorna uno snapshot versionato.
+La procedura completa è `Build-Setup-EXE.ps1` (programma compilato senza pacchetto Tauri, poi Inno); il comando Tauri diretto non include da solo il confezionamento del componente browser. `npm ci` installa e può eseguire script di dipendenze; non è un controllo in sola lettura. Non eseguire `npm run build` durante un incarico strettamente documentale: il prebuild aggiorna uno snapshot versionato.
 
 La CI GitHub Actions (`.github/workflows/ci.yml`, Windows) esegue questi controlli, escluso il setup, a ogni push/PR verso `main` e deve restare verde. Le release non sono compilate da GitHub: dopo il merge di una nuova versione eseguire `git fetch origin`; l'automazione locale `JesseArchive-AutoPublish` le compila e pubblica da questo PC con `Publish-Release.ps1` (vedere [DEVELOPMENT](docs/DEVELOPMENT.md#pubblicazione-delle-release) e AGENTS.md).
 
