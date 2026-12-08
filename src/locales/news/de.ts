@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // German titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'quick-search-selection': [
+    'Schnellsuche: Das gewählte Konto bleibt ausgewählt',
+    'In der Schnellsuche wechselte das Konto schon, wenn der Mauszeiger über ein anderes Ergebnis fuhr. Jetzt bleibt das angeklickte Konto ausgewählt, bis du ein anderes wählst, und du kopierst die richtigen Zugangsdaten.',
+  ],
   'crafted-data-crash': [
     'Besserer Schutz vor bösartigen Websites und Dateien',
     'Eine gezielt präparierte Website oder Importdatei konnte die Browserverbindung oder die App zum Absturz bringen. Das Problem lag in einer externen Bibliothek, die jetzt aktualisiert ist, und gab keinen Zugriff auf die Passwörter.',

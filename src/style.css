@@ -3827,8 +3827,13 @@ input[type='password']::-webkit-credentials-auto-fill-button {
   min-height: 40px;
   padding-left: 30px;
 }
+.qs-row:hover {
+  background: var(--ui-hover);
+}
+/* The bar tells the selected row from the one under the pointer. */
 .qs-row.active {
   background: var(--ui-selected);
+  box-shadow: inset 3px 0 var(--ui-accent);
 }
 .qs-row .group-logo {
   width: 30px;

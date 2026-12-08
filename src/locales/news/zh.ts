@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Simplified Chinese titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'quick-search-selection': [
+    '快速搜索：所选账户保持选中',
+    '在快速搜索中，只要光标经过其他结果就会切换账户。现在，你点击的账户会保持选中，直到你选择另一个，从而复制正确的凭据。',
+  ],
   'crafted-data-crash': [
     '加强对恶意网站和文件的防护',
     '特制的网站或导入文件可能导致浏览器连接或应用关闭。问题出在一个外部库中，现已更新，且不会让他人访问你的密码。',

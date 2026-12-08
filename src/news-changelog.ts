@@ -18,6 +18,15 @@ export type NewsTranslations = Record<string, [title: string, description: strin
 
 export const NEWS_ENTRIES: NewsEntry[] = [
   {
+    id: 'quick-search-selection',
+    addedAt: '2026-12-08T21:00:00+01:00',
+    version: '2.1.2',
+    title: 'Ricerca rapida: l’account scelto resta selezionato',
+    description:
+      'Nella ricerca rapida bastava passare il cursore su un altro risultato per cambiare account. Ora l’account su cui fai clic resta selezionato finché non ne scegli un altro, così copi le credenziali giuste.',
+    icon: 'wrench',
+  },
+  {
     id: 'crafted-data-crash',
     addedAt: '2026-12-08T20:00:00+01:00',
     version: '2.1.2',

@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Spanish titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'quick-search-selection': [
+    'Búsqueda rápida: la cuenta elegida sigue seleccionada',
+    'En la búsqueda rápida bastaba con pasar el cursor por otro resultado para cambiar de cuenta. Ahora la cuenta en la que haces clic sigue seleccionada hasta que eliges otra, y así copias las credenciales correctas.',
+  ],
   'crafted-data-crash': [
     'Más protección frente a sitios y archivos maliciosos',
     'Un sitio o un archivo de importación creado a propósito podía cerrar la conexión con el navegador o la aplicación. El problema estaba en una biblioteca externa, ya actualizada, y no daba acceso a las contraseñas.',

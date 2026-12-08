@@ -79,13 +79,25 @@ function Marked({ text, ranges }: { text: string; ranges: Range[] }) {
 
 const selectable = (r: Row) => r.kind !== 'section';
 
+/** Identity of each row: its section (an account can be both a favorite and recent)
+ * and what it shows, so the selection follows it when the list changes. */
+function rowKeys(rows: Row[]) {
+  let section = '';
+  return rows.map((r) => {
+    if (r.kind === 'section') return (section = r.label);
+    const id =
+      r.kind === 'group' ? r.group.key : r.kind === 'account' ? r.account.item.id : r.action.label;
+    return [section, r.kind, id].join('|');
+  });
+}
+
 export default function QuickSearch() {
   const [payload, setPayload] = useState<Payload | null>(null),
     [loading, setLoading] = useState(true),
     [query, setQuery] = useState(''),
     [favoritesOnly, setFavoritesOnly] = useState(false),
     [expanded, setExpanded] = useState<Set<string>>(new Set()),
-    [selected, setSelected] = useState(0),
+    [selected, setSelected] = useState(''),
     [revealed, setRevealed] = useState<{ id: string; value: string } | null>(null),
     [notice, setNotice] = useState(''),
     [error, setError] = useState(''),
@@ -109,7 +121,7 @@ export default function QuickSearch() {
     setQuery('');
     setFavoritesOnly(false);
     setExpanded(new Set());
-    setSelected(0);
+    setSelected('');
     setNotice('');
     setError('');
     setPassword('');
@@ -259,12 +271,13 @@ export default function QuickSearch() {
 
   // Keep the selection on a selectable row and in view.
   const selectableRows = rows.map((r, i) => (selectable(r) ? i : -1)).filter((i) => i >= 0);
-  const current = selectableRows.includes(selected) ? selected : (selectableRows[0] ?? -1);
+  const keys = rowKeys(rows);
+  const current = selectableRows.find((i) => keys[i] === selected) ?? selectableRows[0] ?? -1;
   const row = current >= 0 ? rows[current] : undefined;
   useEffect(() => {
     list.current?.querySelector(`[data-row="${current}"]`)?.scrollIntoView?.({ block: 'nearest' });
   }, [current]);
-  useEffect(() => setSelected(0), [deferred, favoritesOnly]);
+  useEffect(() => setSelected(''), [deferred, favoritesOnly]);
   const account = row?.kind === 'account' ? row.account : undefined;
   useEffect(() => hideReveal(), [account?.item.id, hideReveal]);
 
@@ -272,7 +285,7 @@ export default function QuickSearch() {
     if (!selectableRows.length) return;
     const pos = Math.max(0, selectableRows.indexOf(current));
     const next = (pos + step + selectableRows.length) % selectableRows.length;
-    setSelected(selectableRows[next]);
+    setSelected(keys[selectableRows[next]]);
   };
 
   /** Runs an action; afterwards closes the window or shows the outcome. */
@@ -469,14 +482,14 @@ export default function QuickSearch() {
                   role="option"
                   aria-selected={i === current}
                   className={`qs-row ${i === current ? 'active' : ''} ${r.kind === 'account' && r.nested ? 'nested' : ''}`}
-                  onMouseMove={() => i !== current && setSelected(i)}
                   // Selecting with the mouse leaves the focus in the search field, so
                   // Enter, Ctrl+C and the other keys keep working.
                   onMouseDown={(e) => e.preventDefault()}
-                  // An account is selected by a click and used by a double click (or
-                  // the buttons on the right); the other rows act on a click.
+                  // An account is selected by a click, never by passing over it (the way
+                  // to the buttons on the right crosses other rows), and used by a double
+                  // click or those buttons; the other rows act on a click.
                   onClick={() => {
-                    setSelected(i);
+                    setSelected(keys[i]);
                     if (r.kind !== 'account') primary(r);
                   }}
                   onDoubleClick={() => r.kind === 'account' && primary(r)}

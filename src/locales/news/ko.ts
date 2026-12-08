@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Korean titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'quick-search-selection': [
+    '빠른 검색: 선택한 계정이 그대로 유지됨',
+    '빠른 검색에서 커서가 다른 결과 위를 지나가기만 해도 계정이 바뀌었습니다. 이제 클릭한 계정은 다른 계정을 선택할 때까지 선택된 상태로 유지되어 올바른 로그인 정보를 복사할 수 있습니다.',
+  ],
   'crafted-data-crash': [
     '악성 사이트 및 파일에 대한 보호 강화',
     '특수하게 조작된 사이트나 가져오기 파일로 인해 브라우저 연결이나 앱이 종료될 수 있었습니다. 문제는 외부 라이브러리에 있었으며 현재 업데이트되었고, 비밀번호에 접근할 수 있는 문제는 아니었습니다.',

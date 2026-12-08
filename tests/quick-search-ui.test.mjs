@@ -363,6 +363,43 @@ test('selecting with the mouse keeps the keyboard in the window', async () => {
   assert.deepEqual(d.last('quick_search_copy'), { id: 'b1', field: 'password' });
 });
 
+test('a clicked account stays selected while the mouse passes over the others', async () => {
+  const d = await setup({ settings: { close_after: false } });
+  await d.emit('quick-search-shown');
+  await d.type('epic');
+  const row = (sub) =>
+    d.$$('.qs-row.nested').find((r) => r.querySelector('small').textContent === sub);
+  const hover = async (el) => {
+    await d.H.act(async () => {
+      for (const type of ['mouseover', 'mousemove'])
+        el.dispatchEvent(new d.w.MouseEvent(type, { bubbles: true }));
+    });
+    await d.flush(5);
+  };
+  await d.click(row('uno@posta.test'));
+  await hover(row('due@posta.test'));
+  assert.equal(d.active().sub, 'uno@posta.test');
+  assert.match(d.$('.qs-preview').textContent, /uno@posta\.test/);
+  await d.click(d.button('Copia password'));
+  assert.deepEqual(d.last('quick_search_copy'), { id: 'e1', field: 'password' });
+  await d.click(row('due@posta.test'));
+  assert.equal(d.active().sub, 'due@posta.test', 'another click changes the selection');
+});
+
+test('the selection follows the account when the recent items change order', async () => {
+  const d = await setup({
+    recent: ['e1', 'b1'],
+    settings: { close_after: false, favorites: false },
+  });
+  await d.emit('quick-search-shown');
+  await d.click(d.$$('.qs-row').find((r) => r.textContent.includes('Banca')));
+  // Copying it moves it to the top of the recent items.
+  d.state.recent = ['b1', 'e1'];
+  await d.emit('vault-changed');
+  assert.equal(d.rows()[0].text, 'Banca', 'moved to the top');
+  assert.equal(d.active().text, 'Banca');
+});
+
 test('close after an action, quick actions and favorites-only search', async () => {
   const d = await setup();
   await d.emit('quick-search-shown');

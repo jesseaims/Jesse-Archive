@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Japanese titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'quick-search-selection': [
+    'クイック検索：選んだアカウントの選択を維持',
+    'クイック検索では、別の結果にカーソルを重ねるだけでアカウントが切り替わっていました。クリックしたアカウントは別のアカウントを選ぶまで選択されたままになり、正しい認証情報をコピーできます。',
+  ],
   'crafted-data-crash': [
     '悪意のあるサイトやファイルへの対策を強化',
     '細工されたサイトやインポートファイルによって、ブラウザーとの接続やアプリが終了することがありました。原因は外部ライブラリにあり、更新済みです。パスワードにアクセスされる問題ではありませんでした。',
