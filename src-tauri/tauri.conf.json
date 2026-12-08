@@ -36,18 +36,12 @@
       "icon.ico"
     ],
     "windows": {
-      "wix": {
-        "bannerPath": "installer-assets/banner.bmp",
-        "dialogImagePath": "installer-assets/dialog.bmp"
-      },
       "webviewInstallMode": {
         "type": "offlineInstaller",
         "silent": true
       },
       "nsis": {
         "installerIcon": "icon.ico",
-        "headerImage": "installer-assets/nsis-header.bmp",
-        "sidebarImage": "installer-assets/nsis-sidebar.bmp",
         "installMode": "currentUser",
         "languages": [
           "Italian",
