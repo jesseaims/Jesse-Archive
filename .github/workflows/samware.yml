@@ -1,0 +1,25 @@
+# samware.it shows what is new in each release. When a release comes out, changes or is
+# deleted, this asks the site to rebuild. SAMWARE_TOKEN can only manage the workflows of
+# the samware repository, and it expires: renew it if this fails with a 401.
+name: Update samware.it
+
+on:
+  release:
+    types: [released, edited, deleted]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: samware
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start the site deployment
+        env:
+          GH_TOKEN: ${{ secrets.SAMWARE_TOKEN }}
+        run: gh api --method POST repos/jesseaims/samware/actions/workflows/deploy-pages.yml/dispatches -f ref=main
