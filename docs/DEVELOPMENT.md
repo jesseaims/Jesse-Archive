@@ -1,6 +1,6 @@
 # Guida di sviluppo e verifica
 
-Baseline `1f09624`, Beta 1.1.4, analisi del 17 novembre 2026. Leggere prima [AGENTS.md](../AGENTS.md); per Claude anche [CLAUDE.md](../CLAUDE.md). Questo incarico ha modificato soltanto documentazione: nessuna nuova build, installazione, suite o apertura di vault reali è stata eseguita.
+Baseline `1f09624`, Beta 1.1.4, analisi del 17 novembre 2026.
 
 ## Ambiente e dipendenze
 
@@ -200,7 +200,7 @@ La soglia di 100 MB sull'installer WebView2 è un'euristica, non prova che ogni 
 ## Artefatti generati e versioni
 
 - `scripts/generate-commits.mjs`, eseguito dal prebuild npm, riscrive il file versionato `src/commits.generated.json` usando Git. Le date commit sono `%cI`, lo snapshot arriva fino a 250 voci; non è un servizio live.
-- `scripts/package-store-extension.mjs` (`npm run package:store`) crea in `store/out/` (ignorata da Git) gli zip per gli store dalle copie generate in `browser-extension/<browser>/`: per Chromium toglie `key` dal manifest (lo store assegna il proprio ID), usa separatori `/` con il `tar.exe` di Windows. Testi e immagini delle schede sono in `store/`, l'informativa in `PRIVACY.md`.
+- `scripts/package-store-extension.mjs` (`npm run package:store`) crea in `store/out/` (ignorata da Git) gli zip per gli store dalle copie generate in `browser-extension/<browser>/`: per Chromium toglie `key` dal manifest (lo store assegna il proprio ID), usa separatori `/` con il `tar.exe` di Windows. Testi e immagini delle schede non sono nella repository; l'informativa è in `PRIVACY.md`.
 - `scripts/package-browser-extension.mjs` copia il background canonico nelle due directory, prepara manifest e identità Chromium. Preservare la chiave **pubblica** e l'identità esistenti: rigenerarle cambia il collegamento Native Messaging. Non introdurre chiavi private nel repository.
 - `src-tauri/resources/` e la configurazione browser merge sono artefatti ignorati. I profili dei test e gli output di compilazione non sono sorgenti.
 - La versione compare in package.json/Cargo/Tauri/Inno e nei manifest generati; lockfile e fallback UI vanno valutati se si modifica la versione. Non eseguire un bump per una richiesta soltanto documentale.
@@ -210,4 +210,4 @@ La soglia di 100 MB sull'installer WebView2 è un'euristica, non prova che ogni 
 
 Individuare prima comando IPC, UI e persistenza coinvolti; leggere le funzioni chiamate e i test. Separare matcher UI da matcher autorizzativo, sorgenti canonici da copie generate. Preservare il formato v1 e aggiungere fixture compatibili prima di cambiarlo. Non usare `unwrap` come validazione di input esterno e non registrare segreti. Per comportamento e limiti attuali vedere [SECURITY](SECURITY.md) e [DATABASE](DATABASE.md), senza interpretarli come autorizzazione a correggerli fuori scope.
 
-Dopo una modifica eseguire i controlli pertinenti, compilare quando appropriato e controllare `git diff` per artefatti inattesi. Aggiornare solo i documenti influenzati secondo [AGENTS](../AGENTS.md); dichiarare nel resoconto quelli aggiornati e perché, oppure esplicitare che non servono aggiornamenti. Una modifica puramente documentale richiede verifica di link, nomi e coerenza, senza rigenerare build o toccare dati reali. I vecchi README sono contesto storico: affermazioni come “mai compilato” o “nessun remoto” non descrivono necessariamente la baseline attuale.
+Dopo una modifica eseguire i controlli pertinenti, compilare quando appropriato e controllare `git diff` per artefatti inattesi. Aggiornare solo i documenti influenzati; dichiarare nel resoconto quelli aggiornati e perché, oppure esplicitare che non servono aggiornamenti. Una modifica puramente documentale richiede verifica di link, nomi e coerenza, senza rigenerare build o toccare dati reali. I vecchi README sono contesto storico: affermazioni come “mai compilato” o “nessun remoto” non descrivono necessariamente la baseline attuale.

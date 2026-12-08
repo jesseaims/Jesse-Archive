@@ -34,8 +34,6 @@ L'elenco completo, con i limiti di ogni funzione, è in [docs/FEATURES.md](docs/
 - **Passkey e salvataggio degli account dal browser:** sono presenti, ma ancora da provare su molti siti reali. Le passkey usano solo l'algoritmo ES256.
 - **Programmi desktop:** la compilazione automatica funziona nei browser, non negli altri programmi.
 
-Le verifiche ancora aperte sono in [docs/ROADMAP.md](docs/ROADMAP.md).
-
 ## Dati e copie di sicurezza
 
 - Un nuovo vault si trova in `%LOCALAPPDATA%\JesseArchive\jesse_archive.vault`. La posizione si può cambiare dalle Impostazioni: l'app copia il file, verifica la copia e lascia l'originale dov'era.
@@ -88,9 +86,9 @@ Il setup si crea con `Build-Setup-EXE.ps1`, che richiede anche Inno Setup 7. Pro
 | `browser-extension/` | Estensione per Chromium e Firefox |
 | `installer/` | Setup Inno |
 | `tests/`, `fixtures/` | Test e dati sintetici |
-| `docs/` | Architettura, formato dei dati, sicurezza, funzioni e stato |
+| `docs/` | Architettura, formato dei dati, sicurezza e funzioni |
 
-Prima di proporre una modifica leggi [AGENTS.md](AGENTS.md).
+Prima di proporre una modifica esegui `npm run format` e i controlli di [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Usa solo dati sintetici: mai vault, password o chiavi reali. Le vulnerabilità si segnalano in privato, come spiegato in [SECURITY.md](SECURITY.md).
 
 ## Licenza
 
