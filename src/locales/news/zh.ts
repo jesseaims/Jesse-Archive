@@ -2,6 +2,10 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // Simplified Chinese titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'singular-account-count': [
+    '修正单个账户的数量显示',
+    '在英语、西班牙语、法语、德语和葡萄牙语界面中，只有一个账户的组会错误地使用复数形式，例如“1 accounts”。现在应用在账户页面、快速搜索和其他窗口中都会使用单数形式。',
+  ],
   'group-editor': [
     '一起编辑组内的所有账户',
     '在“账户”页面，每张卡片都有“全部编辑”（也可以点铅笔或组名）：会打开一个窗口，列出该网站或应用的所有账户，你可以修改每个账户的名称、用户名、密码和网站，并一键全部保存。使用“所有账户的网站”和“应用到全部”可以一次更改所有账户的网站，还可以在这里向组中添加新账户。密码在你显示之前保持隐藏，只有输入新密码时才会更改。',

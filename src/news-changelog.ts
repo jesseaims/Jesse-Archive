@@ -18,6 +18,15 @@ export type NewsTranslations = Record<string, [title: string, description: strin
 
 export const NEWS_ENTRIES: NewsEntry[] = [
   {
+    id: 'singular-account-count',
+    addedAt: '2026-12-08T17:52:00+01:00',
+    version: '2.1.1',
+    title: 'Numero di account scritto correttamente',
+    description:
+      'In inglese, spagnolo, francese, tedesco e portoghese un gruppo con un solo account era indicato al plurale, per esempio «1 accounts». Ora l’app usa il singolare nella pagina Account, nella ricerca rapida e nelle altre finestre.',
+    icon: 'wrench',
+  },
+  {
     id: 'group-editor',
     addedAt: '2026-11-30T12:00:00+01:00',
     version: '2.1.0',
