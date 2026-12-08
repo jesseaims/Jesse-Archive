@@ -9,7 +9,7 @@ Queste istruzioni valgono per Codex, Claude Code e qualsiasi altro agente che la
 - `src/App.tsx` gestisce l'interfaccia principale; `src/QuickFill.tsx` il pannello rapido; `src/BrowserInstaller.tsx` la guida browser. Il routing delle finestre è in `src/main.tsx`.
 - L'integrazione browser attraversa i moduli `browser*.rs`, il binario `jesse_browser_host` e `browser-extension/background.js`. Non confondere il socket locale con un server HTTP del vault.
 - Dalla Beta 1.8.2 la vecchia applicazione Python (`legacy-python/`) non è più nella repository e resta nella cronologia Git (commit `388f0e4`, ultima versione nel commit precedente alla rimozione). La compatibilità con i vault v1 creati da quella versione resta verificata da `fixtures/legacy_v1_synthetic.json` (test Rust `legacy_python_vectors` e `tests/test_legacy_fixture.py`): non rimuoverla.
-- Parte dei README conserva descrizioni di revisioni precedenti; le vecchie note `AGGIORNAMENTO-*`, `CORREZIONI-*` e `FIX-*` sono solo nella cronologia Git. Verificare ogni affermazione nel codice corrente; vedere [docs/ROADMAP.md](docs/ROADMAP.md).
+- Il [README](README.md) è la presentazione per gli utenti, riscritta per la 2.1.0: aggiornarlo quando cambiano stato, requisiti, funzioni o limiti che descrive. Le vecchie note `AGGIORNAMENTO-*`, `CORREZIONI-*` e `FIX-*` sono solo nella cronologia Git. Verificare ogni affermazione nel codice corrente; vedere [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Prima di una modifica significativa
 

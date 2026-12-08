@@ -1,78 +1,96 @@
-# Jesse's Archive — Rust + Tauri 2 + React + TypeScript
+# Jesse's Archive
 
-**Stato:** codice sorgente di migrazione, **non ancora compilato/collaudato su Windows**. Non è una release verificata per custodire credenziali reali. Compilazione, test e correzioni eventuali vanno effettuati prima di usare un vault reale.
+Password manager per Windows. Conserva account, carte, note, dati personali, passkey e dati crypto in un file cifrato sul tuo PC, senza account online e senza un servizio cloud proprio.
 
-## Requisiti Windows 10/11
-- Rust stabile MSVC, Cargo, Visual Studio 2022 Build Tools con workload C++ e Windows SDK.
-- Node.js LTS e npm.
-- Microsoft Edge WebView2 Runtime (normalmente già presente su Windows 11).
-- Connessione Internet la prima volta per scaricare dipendenze Cargo/npm.
+**Stato:** versione stabile dalla 2.0.0 (28 novembre 2026). L'ultima versione è nelle [release](https://github.com/jesseaims/Jesse-Archive/releases/latest), il sito è [jessearchive.it](https://jessearchive.it). Il progetto non ha ancora avuto un audit di sicurezza indipendente.
 
-## Installazione, sviluppo e compilazione
+## Installazione
 
-In **PowerShell**, nella directory del progetto:
+Serve Windows 10 o 11 a 64 bit.
+
+1. Scarica `JesseArchive-Setup.exe` dall'[ultima release](https://github.com/jesseaims/Jesse-Archive/releases/latest) e avvialo. Il setup include WebView2, quindi l'installazione non richiede altri download.
+2. Crea il vault con una password principale e conserva il codice di recupero fuori dal PC. Senza la password e senza il codice i dati non si possono recuperare.
+3. Per usare gli account nei siti, installa l'estensione dal [Chrome Web Store](https://chromewebstore.google.com/detail/odgnlpapinmknnmibaiogdmbcamlajgf) (Chrome, Edge, Brave, Opera, Vivaldi) o da [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/jesse-archive/). La procedura è in [BROWSER-INTEGRATION.md](BROWSER-INTEGRATION.md).
+
+Il setup non è firmato con Authenticode, quindi Windows SmartScreen può mostrare un avviso. Per verificare il file, confronta il risultato di `Get-FileHash .\JesseArchive-Setup.exe` con lo SHA-256 che GitHub mostra accanto al file nella release.
+
+L'app controlla se ci sono nuove versioni e le installa solo dopo la tua conferma. Il controllo si può disattivare nelle Impostazioni.
+
+## Funzioni principali
+
+- **Archivio:** sei tipi di schede, cartelle, preferiti, cestino, gruppi per sito e cronologia delle password.
+- **Ricerca rapida:** `Ctrl+Shift+Spazio` apre da qualsiasi programma una finestra per cercare un account e copiarne i dati.
+- **Inserimento nei siti:** `Ctrl+Alt+J` mostra gli account del sito aperto e compila quello scelto. Il modulo non viene mai inviato da solo.
+- **Sicurezza delle password:** generatore, segnalazione di password deboli, riutilizzate o vecchie, e controllo di quelle violate con Have I Been Pwned.
+- **Codici temporanei:** TOTP a sei cifre ogni 30 secondi.
+- **Importazione:** dai principali password manager e browser, con anteprima prima di salvare.
+- **Interfaccia:** dashboard personalizzabile, otto temi e dieci lingue.
+
+L'elenco completo, con i limiti di ogni funzione, è in [docs/FEATURES.md](docs/FEATURES.md).
+
+## Limiti da conoscere
+
+- **Cartella sincronizzata (OneDrive, Google Drive…):** è sperimentale e non è stata ancora provata con due PC reali. Se la usi, tieni una copia di sicurezza separata.
+- **Passkey e salvataggio degli account dal browser:** sono presenti, ma ancora da provare su molti siti reali. Le passkey usano solo l'algoritmo ES256.
+- **Programmi desktop:** la compilazione automatica funziona nei browser, non negli altri programmi.
+
+Le verifiche ancora aperte sono in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Dati e copie di sicurezza
+
+- Un nuovo vault si trova in `%LOCALAPPDATA%\JesseArchive\jesse_archive.vault`. La posizione si può cambiare dalle Impostazioni: l'app copia il file, verifica la copia e lascia l'originale dov'era.
+- Le impostazioni del dispositivo sono in `%APPDATA%\JesseArchive\config.json`.
+- A ogni salvataggio resta la versione precedente in un file `.bak`. L'app conserva inoltre una copia cifrata al giorno, per le ultime 14 giornate, da cui si possono recuperare singoli elementi.
+- Queste copie restano sullo stesso PC. Per proteggerti da un guasto del disco, salva ogni tanto una copia del vault altrove.
+- I vault creati con la vecchia versione Python si aprono senza conversione con **Collega vault esistente**. Prima di collegarne uno, fanne una copia: l'app aggiorna il file che apre.
+
+Il formato del file è descritto in [docs/DATABASE.md](docs/DATABASE.md).
+
+## Privacy e sicurezza
+
+- Il vault è cifrato con AES-256-GCM. La chiave che lo protegge deriva dalla password principale con scrypt (N=2^17; i vault più vecchi vengono aggiornati al primo sblocco con la password).
+- L'app si collega a Internet solo per controllare gli aggiornamenti, per verificare le password violate quando lo chiedi tu e per scaricare le icone dei siti, se l'opzione è attiva.
+- La verifica delle password violate invia solo i primi 5 caratteri dell'hash SHA-1, mai la password.
+- Le esportazioni CSV e JSON sono **in chiaro**. I pacchetti `.jshare` sono cifrati con una password a parte.
+- Quando mostri o modifichi un segreto, il suo valore passa dall'interfaccia: non si può garantire che venga cancellato subito dalla memoria.
+
+Il modello di sicurezza completo è in [docs/SECURITY.md](docs/SECURITY.md), l'informativa in [PRIVACY.md](PRIVACY.md). Per segnalare una vulnerabilità in privato vedi [SECURITY.md](SECURITY.md).
+
+## Sviluppo
+
+L'app usa Rust e Tauri 2 per la parte nativa, React e TypeScript per l'interfaccia. Servono:
+
+- Rust stabile MSVC, con Visual Studio Build Tools (C++) e Windows SDK;
+- Node.js 24.15 o successivo della serie 24, oppure 26 o successivo, con npm;
+- WebView2 Runtime, di solito già presente in Windows 11.
+
+In PowerShell, dalla cartella del progetto:
 
 ```powershell
-npm install
+npm ci
+npm run tauri -- dev
+
+# Controlli principali
+npx tsc --noEmit
+npm run format:check
+npm run test:i18n
 cargo test --manifest-path src-tauri/Cargo.toml
-npm run build
-npm run tauri dev
-npm run tauri -- build --bundles msi
 ```
 
-I bundle MSI/NSIS verranno prodotti in `src-tauri/target/release/bundle/` dopo una compilazione completata.
+Durante lo sviluppo usa un vault di prova: la variabile d'ambiente `JESSE_ARCHIVE_VAULT` indica all'app quale file aprire.
 
-La presenza del codice nel pacchetto **non** implica che sia stato compilato. L'ambiente in cui è stato generato non aveva Rust/Cargo e non poteva scaricare i pacchetti npm. I test Rust/React/Windows devono essere realmente eseguiti.
+Il setup si crea con `Build-Setup-EXE.ps1`, che richiede anche Inno Setup 7. Procedura, test ed elenco completo dei controlli sono in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
-## Struttura
+| Percorso | Contenuto |
+|---|---|
+| `src/` | Interfaccia React e traduzioni |
+| `src-tauri/src/` | Vault, cifratura, integrazione con Windows e con il browser |
+| `browser-extension/` | Estensione per Chromium e Firefox |
+| `installer/` | Setup Inno |
+| `tests/`, `fixtures/` | Test e dati sintetici |
+| `docs/` | Architettura, formato dei dati, sicurezza, funzioni e stato |
 
-```
-src-tauri/src/core.rs    Core Rust: formato legacy v1, CRUD, export/import, generatori, TOTP, sincronizzazione, controlli sicurezza
-src-tauri/src/lib.rs     Comandi IPC Tauri, file picker/saver, tray/single instance, interfaccia OS
-src-tauri/src/main.rs    Entry point
-src/App.tsx              UI React
-src/api.ts               Bridge TypeScript IPC
-src/types.ts             Modello dati
-src/style.css            UI responsive dark premium
-fixtures/legacy_v1_synthetic.json   Vettore di test senza credenziali reali
-```
-
-## Uso dei vault storici: attenzione
-
-Il formato legacy viene letto direttamente **senza** richiedere una conversione: JSON esterno `v,salt,wrap,rsalt,rwrap,hv,data`; AES-256-GCM con nonce di 12 byte anteposto, tag di 16 byte; scrypt N=32768, r=8, p=1, dklen=32. L'app può utilizzare un vault attraverso la variabile `JESSE_ARCHIVE_VAULT` o la funzione **Collega vault esistente**.
-
-La posizione predefinita di un nuovo vault è `%LOCALAPPDATA%/JesseArchive/jesse_archive.vault`, oppure un vault nella cartella `dati` accanto all'eseguibile se già presente. La configurazione dispositivo si trova in `%APPDATA%/JesseArchive/config.json`.
-
-**Non aprire inizialmente l'unica copia del vault originale.** Eseguire sempre la prima prova su una copia indipendente. Il programma può scrivere nel vault quando esegui salvataggi, importazioni o modifiche delle impostazioni.
-
-Si genera un file `.bak` prima delle scritture. Per motivi di sicurezza la funzione di spostamento copia il vault e ne verifica SHA-256; non elimina quello sorgente. Il motore unisce modifiche usando `updated/upd` e tombstone, ma la sincronizzazione concorrente tra più PC e cloud necessita test dedicati e backup indipendenti.
-
-## Compatibilità delle operazioni
-
-Sono presenti implementazioni Rust per i nomi delle 36 route Python: `status`, `ping`, `create`, `unlock`, `touch`, `lock`, `state`, `item`, `trash`, `delete`, `bulk`, `folder`, `generate`, `pw_save`, `pw_link`, `prefs_set`, `show`, `pw_del`, `pw_bulk`, `health`, `breach`, `totp`, `settings`, `master`, `recovery_new`, `pack`, `unpack`, `export`, `import`, `group_logo`, `group_edit`, `apps`, `app_icon`, `suggest`, `loc_move`, `loc_use`.
-
-Le funzionalità di crittografia, dati, gruppi, sicurezza, esportazione, tema e Windows sono state portate a livello sorgente. **Non tutte le interazioni avanzate della vecchia UI sono state ancora provate in regressione**, inclusi tutte le opzioni di esportazione/importazione, gestione sincronizzazione, tray, autostart, icone delle applicazioni e clipboard. L'archiviazione `passkey` conserva il campo `credential` ma non implementa un autenticatore WebAuthn.
-
-## Test prioritari prima dell'uso reale
-
-1. `cargo test` deve superare fixture AES/scrypt generata col Python originale e test CRUD, TOTP, merge.
-2. Apri una **copia** di un vault v1 in una cartella temporanea; sblocca con master e recovery; controlla conteggi e campi. Il client Python non è più nella repository dalla Beta 1.8.2.
-3. Testa tutti i sei tipi di elemento, gestione storico, import/export, condivisione e sync conflittuale tra copie.
-4. Testa tray, singola istanza, avvio automatico, clipboard, ridimensionamento e installazione sul tuo Windows.
-6. Solo dopo verifica backup **e** restore valuta di migrare i dati personali.
-
-### Privacy e sicurezza
-
-- Non include le credenziali né il vault reale contenuto nell'archivio sorgente.
-- Password e segreti transitano momentaneamente in React/JS e IPC: non si può garantire azzeramento della RAM JavaScript.
-- Le esportazioni CSV/JSON sono **in chiaro**. Le esportazioni `.jshare` sono cifrate con passphrase.
-- Il controllo HIBP invia solo i primi 5 caratteri esadecimali dell'hash SHA-1 (k-anonymity).
-- Il download delle favicon viene richiesto esplicitamente; la UI non scarica risorse di terze parti al caricamento.
-- Può essere richiesto uno security audit prima dell'impiego in produzione.
-
-
-## Distribuzione finale offline
-Il setup unico, con WebView2 offline, si crea con `Build-Setup-EXE.ps1`: prerequisiti e procedura sono in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+Prima di proporre una modifica leggi [AGENTS.md](AGENTS.md).
 
 ## Licenza
 
@@ -83,10 +101,6 @@ Jesse's Archive è software libero: puoi ridistribuirlo e/o modificarlo secondo 
 ## Community
 
 Domande, idee e supporto nel [server Discord](https://discord.gg/7XBuDu9UYA) (italiano e inglese), con ticket privati in `#open-a-ticket`.
-
-## Sicurezza
-
-Per segnalare una vulnerabilità in privato (segnalazione privata di GitHub o email) vedi [SECURITY.md](SECURITY.md). Il modello di sicurezza è descritto in [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Code signing policy
 
