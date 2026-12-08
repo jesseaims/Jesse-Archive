@@ -73,4 +73,4 @@ Dalla Beta 1.2.0 il prodotto si installa con un solo setup Inno `.exe` nello sti
 
 Dalla Beta 1.8.2 la vecchia applicazione Python (`legacy-python/`) non è più nella repository e resta nella cronologia Git (commit `388f0e4`, ultima versione nel commit precedente alla rimozione). Le sue funzioni proprie (stampa di emergenza, flusso `.jbackup`, comportamenti diversi di blocco e conflitti) non esistono nel client attuale; i vault v1 che creava si aprono ancora.
 
-Non risultano implementati nel client Rust: autenticazione biometrica, sincronizzazione cloud con account/API propri, distribuzione pubblicata e firmata delle estensioni, riempimento universale nelle applicazioni desktop. Non sono impegni di sviluppo.
+Non risultano implementati nel client Rust: autenticazione biometrica, sincronizzazione cloud con account/API propri, riempimento universale nelle applicazioni desktop. Non sono impegni di sviluppo.
