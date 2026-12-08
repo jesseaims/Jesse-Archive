@@ -72,7 +72,7 @@ Le funzionalità di crittografia, dati, gruppi, sicurezza, esportazione, tema e 
 
 
 ## Distribuzione finale offline
-Vedi `DISTRIBUZIONE-WINDOWS.md` e `Build-Distribuzione-Windows.ps1` per i bundle EXE/MSI con WebView2 offline.
+Il setup unico, con WebView2 offline, si crea con `Build-Setup-EXE.ps1`: prerequisiti e procedura sono in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Licenza
 
