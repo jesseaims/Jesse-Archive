@@ -18,6 +18,24 @@ export type NewsTranslations = Record<string, [title: string, description: strin
 
 export const NEWS_ENTRIES: NewsEntry[] = [
   {
+    id: 'quick-search-selection',
+    addedAt: '2026-12-08T21:00:00+01:00',
+    version: '2.1.2',
+    title: 'Ricerca rapida: l’account scelto resta selezionato',
+    description:
+      'Nella ricerca rapida bastava passare il cursore su un altro risultato per cambiare account. Ora l’account su cui fai clic resta selezionato finché non ne scegli un altro, così copi le credenziali giuste.',
+    icon: 'wrench',
+  },
+  {
+    id: 'crafted-data-crash',
+    addedAt: '2026-12-08T20:00:00+01:00',
+    version: '2.1.2',
+    title: 'Più protezione da siti e file malevoli',
+    description:
+      'Un sito o un file da importare costruito apposta poteva far chiudere il collegamento con il browser o l’app. Il problema era in una libreria esterna, ora aggiornata, e non dava accesso alle password.',
+    icon: 'shield',
+  },
+  {
     id: 'singular-account-count',
     addedAt: '2026-12-08T17:52:00+01:00',
     version: '2.1.1',

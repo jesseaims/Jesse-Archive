@@ -59,6 +59,21 @@ mod tests {
         assert!(read_frame(&mut u32::MAX.to_le_bytes().as_slice()).is_err());
         assert!(read_frame(&mut [0, 0, 0, 0].as_slice()).is_err());
     }
+    /// serde_json before 1.0.157 parsed the text inside its private marker again, at any
+    /// depth, outside the nesting limit (RUSTSEC-2026-0650): messages carry values chosen
+    /// by web pages. A marker inside another one must be refused.
+    #[test]
+    fn nested_private_json_markers_are_rejected() {
+        const MARKER: &str = "$serde_json::private::RawValue";
+        let inner = serde_json::json!({ MARKER: "1" }).to_string();
+        let mut frame = Vec::new();
+        write_frame(
+            &mut frame,
+            &serde_json::json!({"options": { MARKER: inner }}),
+        )
+        .unwrap();
+        assert!(read_frame(&mut frame.as_slice()).is_err());
+    }
     #[test]
     fn unpacked_and_store_extensions_are_both_allowed() {
         let origins = chromium_origins();

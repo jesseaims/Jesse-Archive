@@ -2,6 +2,14 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // English titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'quick-search-selection': [
+    'Quick search: the chosen account stays selected',
+    'In the quick search, just moving the pointer over another result switched account. Now the account you click stays selected until you choose another one, so you copy the right credentials.',
+  ],
+  'crafted-data-crash': [
+    'Better protection from malicious sites and files',
+    'A specially crafted site or import file could make the browser connection or the app close. The problem was in an external library, now updated, and gave no access to your passwords.',
+  ],
   'singular-account-count': [
     'Correct wording for a single account',
     'In English, Spanish, French, German and Portuguese, a group with only one account was shown in the plural, for example “1 accounts”. The app now uses the singular on the Accounts page, in the quick search and in the other windows.',

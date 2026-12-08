@@ -2,6 +2,14 @@ import type { NewsTranslations } from '../../news-changelog';
 
 // French titles and descriptions of the News entries, by entry id.
 const news: NewsTranslations = {
+  'quick-search-selection': [
+    'Recherche rapide : le compte choisi reste sélectionné',
+    'Dans la recherche rapide, il suffisait de passer le curseur sur un autre résultat pour changer de compte. Désormais, le compte sur lequel vous cliquez reste sélectionné jusqu’à ce que vous en choisissiez un autre, et vous copiez les bons identifiants.',
+  ],
+  'crafted-data-crash': [
+    'Meilleure protection contre les sites et fichiers malveillants',
+    'Un site ou un fichier d’importation conçu exprès pouvait fermer la connexion avec le navigateur ou l’application. Le problème venait d’une bibliothèque externe, désormais mise à jour, et ne donnait pas accès aux mots de passe.',
+  ],
   'singular-account-count': [
     'Nombre de comptes correctement écrit',
     'En anglais, espagnol, français, allemand et portugais, un groupe avec un seul compte était indiqué au pluriel, par exemple « 1 comptes ». L’application utilise maintenant le singulier dans la page Comptes, dans la recherche rapide et dans les autres fenêtres.',

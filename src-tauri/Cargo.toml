@@ -1,6 +1,6 @@
 [package]
 name = "jesse_archive"
-version = "2.1.1"
+version = "2.1.2"
 description = "Jesse's Archive — local encrypted password manager"
 authors = ["Jesse's Archive"]
 license = "GPL-3.0-or-later"
@@ -20,7 +20,8 @@ tauri-plugin-single-instance = "2"
 tauri-plugin-global-shortcut = "2"
 serde = { version = "1", features = ["derive"] }
 # float_roundtrip: decimals (header `hv`) read back exactly, as the header mac needs.
-serde_json = { version = "1", features = ["float_roundtrip"] }
+# 1.0.157 or later: fixes RUSTSEC-2026-0650 (crash on crafted JSON).
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
 base64 = "0.22"
 aes-gcm = "0.10"
 scrypt = "0.11"
@@ -31,7 +32,7 @@ sha2 = "0.10"
 hmac = "0.12"
 data-encoding = "2.6"
 regex = "1.11"
-url = "2.5"
+url = "2.5.9"
 psl = "2"
 csv = "1.3"
 # KeePass XML export (read-only parsing, no dependencies)
