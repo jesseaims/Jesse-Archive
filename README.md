@@ -98,7 +98,7 @@ Jesse's Archive è software libero: puoi ridistribuirlo e/o modificarlo secondo 
 
 ## Community
 
-Domande, idee e supporto nel [server Discord](https://discord.gg/7XBuDu9UYA) (italiano e inglese), con ticket privati in `#open-a-ticket`.
+Domande, idee e supporto nel [server Discord Samware](https://discord.gg/7XBuDu9UYA) (italiano e inglese), con ticket privati in `#open-a-ticket`.
 
 ## Code signing policy
 
