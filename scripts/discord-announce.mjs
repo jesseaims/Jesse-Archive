@@ -1,5 +1,5 @@
-// Announces a published release in the Discord #announcements channel as the
-// project's bot ("Jesse's Archive", with the project logo): the curated News entries
+// Announces a published release in the #releases channel of the Samware Discord server as
+// its bot ("Samware"), notifying only the JesseArchive role: the curated News entries
 // of the version (Italian and English) and the download link. Called by
 // Publish-Release.ps1 after the release; never blocks it.
 // The bot token and the channel arrive on stdin as JSON ({"token": "...", "channel":
@@ -16,6 +16,7 @@ import { resolve } from 'node:path';
 const REPOSITORY = 'jesseaims/Jesse-Archive';
 const API = 'https://discord.com/api/v10';
 const COLOR = 0xa97ee0; // the app's base purple
+const ROLE = '1582757381258088548'; // "JesseArchive": members who follow this program
 const TOKEN = /^[\w-]{20,100}\.[\w-]{4,20}\.[\w-]{20,100}$/;
 const SNOWFLAKE = /^\d{15,25}$/;
 
@@ -67,12 +68,13 @@ export function buildMessage({ version, entries, english = {} }) {
   }
   const important = shown.some((e) => e.important);
   const lines = [
+    `<@&${ROLE}>`,
     important ? '**⭐ NOTIZIA IMPORTANTE · IMPORTANT NEWS**' : null,
     `🇮🇹 **Jesse's Archive ${version}** è disponibile: l'app si aggiorna da sola, oppure scarica il setup da https://jessearchive.it/download/`,
     `🇬🇧 **Jesse's Archive ${version}** is available: the app updates itself, or download the installer from https://jessearchive.it/en/download/`,
     entries.length > shown.length ? `Tutte le novità · All the news: ${url}` : null,
   ].filter(Boolean);
-  return { content: clip(lines.join('\n'), 2000), embeds, allowed_mentions: { parse: [] } };
+  return { content: clip(lines.join('\n'), 2000), embeds, allowed_mentions: { roles: [ROLE] } };
 }
 
 /** Bot token and announcements channel, or null when the bot is not configured. */
@@ -168,7 +170,7 @@ async function main() {
     return;
   }
   await announce({ ...creds, message });
-  console.log(`Discord: annuncio della ${version} pubblicato in #announcements.`);
+  console.log(`Discord: annuncio della ${version} pubblicato in #releases.`);
 }
 
 if (

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Gestisce il bot Discord "Jesse's Archive" con cui le release vengono annunciate.
+  Gestisce il bot Discord "Samware" con cui le release vengono annunciate.
 
 .DESCRIPTION
   Token del bot e canale degli annunci restano solo su questo PC, cifrati con DPAPI per

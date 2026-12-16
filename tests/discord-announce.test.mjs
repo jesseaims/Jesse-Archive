@@ -26,7 +26,7 @@ test('picks the entries of the version, or of every version since the previous r
   );
 });
 
-test('the message has an Italian and an English embed per entry and no mentions', () => {
+test('the message has an Italian and an English embed per entry and mentions only its role', () => {
   const english = { c: ['Third', 'News three'], b: ['Second', 'News two'] };
   const m = buildMessage({
     version: '2.1.0',
@@ -42,7 +42,8 @@ test('the message has an Italian and an English embed per entry and no mentions'
   assert.ok(m.embeds.every((e) => e.url.includes('/releases/tag/v2.1.0#')));
   // Discord merges embeds with the same URL and hides the second one's text.
   assert.equal(new Set(m.embeds.map((e) => e.url)).size, m.embeds.length, 'distinct links');
-  assert.deepEqual(m.allowed_mentions, { parse: [] });
+  assert.match(m.content, /^<@&1582757381258088548>\n/);
+  assert.deepEqual(m.allowed_mentions, { roles: ['1582757381258088548'] });
   const many = Array.from({ length: 7 }, (_, i) => ({
     id: `n${i}`,
     version: '3.0.0',
